@@ -568,3 +568,11 @@
 @media(max-width:767px){.bf-ofertas-grid--mm{grid-template-columns:1fr;gap:48px}}
 .bf-ofertas-grid--mm .bf-oferta-botao{letter-spacing:.06em;font-size:14px;padding-left:20px;padding-right:20px;gap:10px}
 @media(min-width:768px){.bf-ofertas-grid--mm .bf-oferta-selo{right:-48px;top:-48px;transform:rotate(10deg) scale(.86)}}
+/* v59 MasterMove: casal em destaque (esquerda, escuro) e individual bege (direita) */
+.bf-oferta--mm-claro .bf-oferta-x,.bf-oferta--mm-claro .bf-oferta-avista{color:#6e5a48}
+.bf-oferta--mm-claro .bf-oferta-lista-titulo{color:#8a6a3b}
+.bf-oferta--mm-claro .bf-oferta-duracao--anual{border:1px solid #e1cfb4}
+.bf-oferta--casal{border-width:3px;box-shadow:0 28px 64px #2a1d1466,0 0 0 6px #e2be8230}
+.bf-oferta--casal .bf-oferta-badge{font-size:11px;padding:7px 18px;white-space:nowrap;box-shadow:0 6px 16px #2a1d1433}
+@media(min-width:768px){.bf-oferta--casal{transform:translateY(-10px)}}
+@media(max-width:767px){.bf-oferta--casal .bf-oferta-badge{left:22px;transform:none;font-size:10px;padding:6px 14px}.bf-ofertas-grid--mm{gap:64px}}

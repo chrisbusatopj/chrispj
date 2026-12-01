@@ -387,8 +387,23 @@ export default function BlackMusicalOfertaLP({ modo = 'online' } = {}) {
     {mm ? <section className="bf-ponte"><div className="bf-ponte-inner"><h2>Sua dança também pode <em>começar a mudar.</em></h2><p>Se você está em São Paulo ou consegue vir aos encontros, o MasterMove é a forma mais completa de viver o Corpo Musical: a prática presencial com a Chris e, incluso, todo o online para continuar se desenvolvendo.</p><p><strong>Conheça a condição especial da Black Musical para o MasterMove.</strong></p></div></section> : <section className="bf-ponte"><div className="bf-ponte-inner"><h2>Sua dança também pode <em>começar a mudar.</em></h2><p>Se você deseja ir além da repetição de passos e desenvolver uma dança mais livre, fluida e musical, a Black Musical é uma oportunidade especial para começar essa jornada.</p><p><strong>Conheça as condições especiais para fazer parte da Comunidade Corpo Musical.</strong></p></div></section>}
     {mm ? <section className="bf-ofertas" id="ofertas" aria-labelledby="bf-offers-title">
       <div className="bf-ofertas-head"><span className="bf-ofertas-eyebrow">Condição especial da Black Musical</span><h2 id="bf-offers-title">MasterMove presencial.<em>E todo o online incluso, por 15 meses.</em></h2><p>Na Black Musical, ao entrar no MasterMove você recebe também toda a experiência online do Corpo Musical, com 3 meses a mais de acesso.</p></div>
-      <div className="bf-ofertas-grid bf-ofertas-grid--mm"><div className="bf-ofertas-coluna">
-        <article className="bf-oferta bf-oferta--anual bf-oferta--mm">
+      <div className="bf-ofertas-grid bf-ofertas-grid--mm"><div className="bf-ofertas-coluna bf-ofertas-coluna--casal">
+        <article className="bf-oferta bf-oferta--anual bf-oferta--mm bf-oferta--casal">
+          <span className="bf-oferta-badge">Melhor condição · Casal</span><span className="bf-oferta-selo" aria-hidden="true"><b>2</b>pessoas</span>
+          <h3>MasterMove Casal</h3>
+          <div className="bf-oferta-preco bf-oferta-preco--mm"><small className="bf-oferta-x">12x</small><span>R$</span>330</div>
+          <p className="bf-oferta-avista">ou R$ 3.397 à vista · equivale a 12x R$ 165 por pessoa</p>
+          <div className="bf-oferta-duracao bf-oferta-duracao--anual"><strong>Incluso: 15 meses de todo o online</strong><small>para os dois · 12 meses + 3 meses inclusos</small></div>
+          <p className="bf-oferta-resumo">Para quem vai entrar junto: os dois no MasterMove presencial, com uma condição especial para o casal.</p>
+          <p className="bf-oferta-lista-titulo">No MasterMove, para os dois</p>
+          <ul className="bf-oferta-lista--mm">{beneficiosMasterMove.map(item => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul>
+          <p className="bf-oferta-lista-titulo">Incluso: todo o online por 15 meses</p>
+          <ul>{bonusMasterMove.map(item => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul>
+          <button className="bf-oferta-botao" onClick={() => setEscolha({ plano: 'mastermove_casal', aluno: false })}>Quero entrar em casal</button>
+          <p className="bf-oferta-nota">Inscrição para 2 pessoas · Encontros em São Paulo · Domingos, das 9h às 12h.</p>
+        </article>
+      </div><div className="bf-ofertas-coluna">
+        <article className="bf-oferta bf-oferta--mm bf-oferta--mm-claro">
           <span className="bf-oferta-badge">Black Musical</span><span className="bf-oferta-selo" aria-hidden="true"><b>+3</b>meses<br />de online</span>
           <h3>MasterMove Presencial</h3>
           <div className="bf-oferta-preco bf-oferta-preco--mm"><small className="bf-oferta-x">12x</small><span>R$</span>167</div>
@@ -408,21 +423,6 @@ export default function BlackMusicalOfertaLP({ modo = 'online' } = {}) {
           <button onClick={() => setEscolha({ plano: 'mastermove', aluno: true })}>Quero minha condição de aluno <span aria-hidden="true">→</span></button>
           <small>Valide seu e-mail de aluno para continuar.</small>
         </aside>}
-      </div><div className="bf-ofertas-coluna bf-ofertas-coluna--casal">
-        <article className="bf-oferta bf-oferta--anual bf-oferta--mm bf-oferta--casal">
-          <span className="bf-oferta-badge">Casal</span><span className="bf-oferta-selo" aria-hidden="true"><b>2</b>pessoas</span>
-          <h3>MasterMove Casal</h3>
-          <div className="bf-oferta-preco bf-oferta-preco--mm"><small className="bf-oferta-x">12x</small><span>R$</span>330</div>
-          <p className="bf-oferta-avista">ou R$ 3.397 à vista · equivale a 12x R$ 165 por pessoa</p>
-          <div className="bf-oferta-duracao bf-oferta-duracao--anual"><strong>Incluso: 15 meses de todo o online</strong><small>para os dois · 12 meses + 3 meses inclusos</small></div>
-          <p className="bf-oferta-resumo">Para quem vai entrar junto: os dois no MasterMove presencial, com uma condição especial para o casal.</p>
-          <p className="bf-oferta-lista-titulo">No MasterMove, para os dois</p>
-          <ul className="bf-oferta-lista--mm">{beneficiosMasterMove.map(item => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul>
-          <p className="bf-oferta-lista-titulo">Incluso: todo o online por 15 meses</p>
-          <ul>{bonusMasterMove.map(item => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul>
-          <button className="bf-oferta-botao" onClick={() => setEscolha({ plano: 'mastermove_casal', aluno: false })}>Quero entrar em casal</button>
-          <p className="bf-oferta-nota">Inscrição para 2 pessoas · Encontros em São Paulo · Domingos, das 9h às 12h.</p>
-        </article>
       </div></div>
       <p className="bf-ofertas-rodape">O MasterMove é o encontro presencial mensal do Corpo Musical, em São Paulo. Na condição da Black Musical, ele vem com todo o online incluso: trilha do Mapa da Dança, encontros ao vivo semanais, gravações, aulas temáticas e comunidade, por 15 meses.</p>
     </section> : <>
