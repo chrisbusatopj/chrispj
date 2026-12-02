@@ -21,6 +21,7 @@ import OfertaRodape from '../OfertaRodape.jsx'
 import CaixaSecretaLP from '../CaixaSecretaLP.jsx'
 import BlackMusicalLP from '../BlackMusicalLP.jsx'
 import BlackMusicalOfertaLP from '../BlackMusicalOfertaLP.jsx'
+import NatalLP from '../NatalLP.jsx'
 
 function PixelPageViews() {
   const { pathname } = useLocation()
@@ -38,6 +39,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <PixelPageViews />
       <Routes>
+        <Route path="/natal" element={<NatalLP />} />
         <Route path="/blackmusical" element={<BlackMusicalOfertaLP />} />
         <Route path="/black2" element={<BlackMusicalOfertaLP />} />
         <Route path="/mastermove" element={<BlackMusicalOfertaLP modo="mastermove" />} />

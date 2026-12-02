@@ -10,7 +10,7 @@
 - **Meu papel (Rafael):** gestor de tráfego e coprodutor. Faço site e landing pages, funil, automações de WhatsApp e Instagram, área de membros, relatórios de Meta Ads e listas de remarketing/disparo.
 - **Combinado de trabalho com o Claude:**
   - O Claude edita os arquivos.
-  - **Quem faz commit e push é o Rafael**, pelo PowerShell. O Claude nunca dá push.
+  - Commit e push: o Claude pode fazer pelo chat quando o repositório estiver conectado à sessão (com o pedido do Rafael). Senão, o Rafael roda os comandos.
   - Respostas sempre em português.
 
 ## Onde as coisas estão
@@ -38,6 +38,7 @@
   | `/black` e `/blackmusical-espera` | Página do **grupo de WhatsApp** da Black, com contagem regressiva (`BlackMusicalLP.jsx`) |
   | `/corpomusical` | Tela de escolha entre online e MasterMove (`PropostaLP escolherModalidade`). Quem escolhe o MasterMove vai para `/mastermove`. `/corpomusical#presencial` continua abrindo a página do MasterMove. |
   | `/corpomusical1`, `/corpomusical2` e `/corpomusical3` | Variações da proposta |
+| `/natal` | **Protótipo** da página de Natal (`NatalLP.jsx` + `natal.css`). Oferta provisória = gravação do Brincando na Música (R$ 67); trocar o objeto `OFERTA` no topo do arquivo quando a oferta real existir. |
 
 - **Arquivos que NÃO vão para o GitHub** (pelo `.gitignore`):
   - `.env.local`: credenciais locais. **Não abrir, não commitar, não colar em chat.** Copiar à mão para o notebook.
@@ -133,12 +134,7 @@
     - A caixa de aluno fica escondida enquanto `MASTERMOVE_ALUNO_DISPONIVEL = false`.
   - **`/black` (página do grupo):** copy da "Segunda página" do briefing e contagem "Faltam … para acabar a Black Musical". A contagem **some quando chega a zero**, o que já aconteceu em 01/12/2026.
   - **Texto:** a palavra "bônus" foi trocada por "incluso" em todo o site.
-- **Push pendente** (**A CONFIRMAR**): o Claude deixou os arquivos prontos na pasta, mas não há confirmação de que o Rafael fez push destes três commits:
-  1. `feat(mastermove): pagina Black do MasterMove em /mastermove`
-  2. Oferta casal (12x R$ 330)
-  3. Troca de "bônus" por "incluso"
-
-  Arquivos envolvidos: `src/main.jsx`, `PropostaLP.jsx`, `BlackMusicalOfertaLP.jsx`, `black-musical-oferta.css`, `black-musical-config.js`, `server/blackmusical.js`, `server/leads-assinatura.js`. Rodar `git status` e `git log` no notebook (depois do clone) ou neste PC para conferir.
+- **Publicação:** os commits do MasterMove, do casal e da troca "bônus"→"incluso" já estão no GitHub (01/12/2026). A partir de 01/12 o Claude pode fazer commit e push direto pelo chat, com o repositório conectado à sessão.
 - **Área de membros na Cakto (Black Musical)** — 8 seções em rascunho, cada uma com seus módulos:
 
   | Seção | Módulos |
@@ -185,7 +181,7 @@
   - A Black acabou: **A CONFIRMAR** o que as páginas `/blackmusical`, `/mastermove` e `/black` devem mostrar agora (encerrar, prorrogar ou redirecionar).
 
 ## Próximos passos
-1. Conferir com `git status` e `git log` se os commits do MasterMove, do casal e do "incluso" foram enviados. Se não, fazer o push.
+1. Página de Natal em `/natal` (protótipo, em construção).
 2. Decidir com a Chris o pós-Black: prorrogar (mudar `BLACK_MUSICAL_END` em `black-musical-config.js`) ou trocar as páginas e os checkouts para a condição normal.
 3. Área de membros na Cakto:
    - Apagar a aula 06 duplicada.
@@ -231,7 +227,7 @@
 - **Funil:** o botão do hero leva para a explicação, nunca direto para a oferta. O lead é salvo antes de redirecionar ao checkout.
 - **Disparos:** mensagens de utilidade para quem já comprou. Sempre 10 mensagens diferentes, 3 números por mensagem, lotes de cerca de 30, para não derrubar o número. Envio semiautomático, sem extensão que mande sozinha, por risco de bloqueio.
 - **Relatórios para o WhatsApp:** no formato "📊 RELATÓRIO DIÁRIO — … | data", com investimento, impressões, cliques, leads e custo por lead, os anúncios que mais trouxeram leads e, no final, "📈 Total da campanha". Nos relatórios desta campanha, **sem** a parte "o que funcionou / não funcionou".
-- **Acessos do presencial/MasterMove** duram 1 ano a partir do pagamento. O primeiro vencimento é o da Tania Regina, em 30/05/2027.
+- **Duração dos acessos:** produto com "Presencial" no nome = 6 meses; MasterMove = 12 meses; MasterMove comprado na Black = 15 meses. Controle na aba "Alunos Programa" da planilha AGENDA GERAL (Google Sheets `1QgdGgLuaiiJ2v6uZ-iU-hlb2KVZ-yPMx3ByMpRcf9q8`).
 
 ## Contatos e contexto
 - **Chris Busato:** a expert, criadora do Corpo Musical e dona das contas (Cakto, Kiwify, Meta e o WhatsApp de suporte). Aprova copy e oferta.
