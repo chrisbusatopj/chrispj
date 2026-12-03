@@ -1,7 +1,11 @@
-// Propriedades do script (Configurações do projeto → Propriedades do script):
-//   PLANILHA_ID = ID da planilha (parte entre /d/ e /edit na URL)
-//   ABA_ID      = número que aparece depois de "gid=" na URL quando a aba está aberta
-// Com ABA_ID configurado, você pode renomear a aba à vontade.
+// Recebe os leads do site (chrisbusato.com) e grava na planilha.
+// A planilha já vem configurada abaixo (PLANILHA_PADRAO). Se quiser trocar sem mexer no código,
+// crie a propriedade PLANILHA_ID em Configurações do projeto → Propriedades do script.
+// ABA_ID (opcional) = número depois de "gid=" na URL da aba onde os leads devem cair.
+// Sem ABA_ID, o script usa (ou cria) a aba com o nome NOME_ABA.
+
+var PLANILHA_PADRAO = '1mOAByAN-nrfMJ98fnQk64LQrir2ZdiuJCCYgmmjEx3E';
+var NOME_ABA = 'Leads Programa';
 
 var CABECALHOS = [
   'ID', 'Data', 'Nome', 'Telefone', 'Plano',
@@ -27,8 +31,7 @@ var OFERTAS = {
 
 function abrirAba() {
   var props = PropertiesService.getScriptProperties();
-  var planilhaId = (props.getProperty('PLANILHA_ID') || '').trim();
-  if (!planilhaId) throw new Error('Configure PLANILHA_ID.');
+  var planilhaId = (props.getProperty('PLANILHA_ID') || PLANILHA_PADRAO).trim();
 
   var arquivo = SpreadsheetApp.openById(planilhaId);
   var abaId = (props.getProperty('ABA_ID') || '').trim();
@@ -43,11 +46,11 @@ function abrirAba() {
   }
 
   // 2º: pelo nome, se ABA_ID não estiver configurado.
-  if (!aba) aba = arquivo.getSheetByName('Leads Programa');
+  if (!aba) aba = arquivo.getSheetByName(NOME_ABA);
 
   // 3º: cria a aba só se não existir nenhuma.
   if (!aba) {
-    aba = arquivo.insertSheet('Leads Programa');
+    aba = arquivo.insertSheet(NOME_ABA);
     aba.getRange(1, 1, 1, CABECALHOS.length).setValues([CABECALHOS])
       .setFontWeight('bold').setBackground('#eee8df');
     aba.setFrozenRows(1);
@@ -68,10 +71,11 @@ function proximaLinha(aba) {
   return 2;
 }
 
-// Execute uma vez para autorizar.
+// Execute uma vez para autorizar. No registro de execução aparece em qual planilha e aba os leads vão cair.
 function prepararPlanilha() {
-  abrirAba();
+  var aba = abrirAba();
   SpreadsheetApp.flush();
+  console.log('OK: planilha "' + aba.getParent().getName() + '", aba "' + aba.getName() + '"');
 }
 
 function resposta(ok, erro) {
@@ -127,7 +131,7 @@ function doPost(e) {
     return resposta(true);
 
   } catch (err) {
-    console.error(err);
+    console.error(err && err.stack ? err.stack : err);
     return resposta(false, 'FALHA_AO_PROCESSAR');
 
   } finally {
