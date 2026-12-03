@@ -15,7 +15,7 @@ export default async function handler(req, res) {
     !telefoneValido(telefone) || !['anual', 'trimestral', 'mastermove', 'online', 'blackmusical_semestral', 'blackmusical_anual', 'blackmusical_semestral_aluno', 'blackmusical_anual_aluno', 'blackmusical_mastermove', 'blackmusical_mastermove_aluno', 'blackmusical_mastermove_casal'].includes(body?.plano)) {
     return res.status(400).json({ ok: false })
   }
-  const url = process.env.LEADS_GOOGLE_SCRIPT_URL || 'https://script.google.com/macros/s/AKfycbzFm7ifZM6Wx9ydmG7n3Gca4FNDyChuLhQxwPfzUhVajwHduiIbVZKW6mXUD1SQRf8w/exec'
+  const url = process.env.LEADS_GOOGLE_SCRIPT_URL || 'https://script.google.com/macros/s/AKfycbwKmBqymUfXu1nqfA6prRN1lb85U77-DmN4_aQHn11AaoJr2g2UPlrMdPUfpOVi3qnVVg/exec'
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url || '')) return res.status(503).json({ ok: false })
   for (let tentativa = 0; tentativa < 2; tentativa++) {
     try {
