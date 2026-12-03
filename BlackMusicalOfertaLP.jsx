@@ -389,7 +389,7 @@ export default function BlackMusicalOfertaLP({ modo = 'online' } = {}) {
       <div className="bf-ofertas-head"><span className="bf-ofertas-eyebrow">Condição especial da Black Musical</span><h2 id="bf-offers-title">MasterMove presencial.<em>E todo o online incluso, por 15 meses.</em></h2><p>Na Black Musical, ao entrar no MasterMove você recebe também toda a experiência online do Corpo Musical, com 3 meses a mais de acesso.</p></div>
       <div className="bf-ofertas-grid bf-ofertas-grid--mm"><div className="bf-ofertas-coluna bf-ofertas-coluna--casal">
         <article className="bf-oferta bf-oferta--anual bf-oferta--mm bf-oferta--casal">
-          <span className="bf-oferta-badge">Melhor condição · Casal</span><span className="bf-oferta-selo" aria-hidden="true"><b>2</b>pessoas</span>
+          <span className="bf-oferta-badge">Black Musical</span><span className="bf-oferta-selo" aria-hidden="true"><b>2</b>pessoas</span>
           <h3>MasterMove Casal</h3>
           <div className="bf-oferta-preco bf-oferta-preco--mm"><small className="bf-oferta-x">12x</small><span>R$</span>330</div>
           <p className="bf-oferta-avista">ou R$ 3.397 à vista · equivale a 12x R$ 165 por pessoa</p>
