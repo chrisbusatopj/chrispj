@@ -14,6 +14,9 @@ var OFERTAS = {
   blackmusical_anual: 'Anual',
   blackmusical_semestral_aluno: 'Semestral — Aluno',
   blackmusical_anual_aluno: 'Anual — Aluno',
+  blackmusical_mastermove: 'MasterMove — Black',
+  blackmusical_mastermove_aluno: 'MasterMove — Black (Aluno)',
+  blackmusical_mastermove_casal: 'MasterMove Casal — Black',
 
   // Outros formulários do site.
   anual: 'Anual — Online regular',
