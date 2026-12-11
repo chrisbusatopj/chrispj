@@ -39,7 +39,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <PixelPageViews />
       <Routes>
-        <Route path="/natal" element={<NatalLP />} />
+        <Route path="/natal" element={<BlackMusicalLP />} />
+        <Route path="/natal2" element={<NatalLP />} />
         <Route path="/blackmusical" element={<BlackMusicalOfertaLP />} />
         <Route path="/black2" element={<BlackMusicalOfertaLP />} />
         <Route path="/mastermove" element={<BlackMusicalOfertaLP modo="mastermove" />} />

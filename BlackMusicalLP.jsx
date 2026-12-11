@@ -18,10 +18,10 @@ function Countdown() {
   const labels = ['dias', 'horas', 'min', 'seg']
   return <div className="bm-countdown-wrap">
     <p className="bm-countdown-caption">Faltam</p>
-    <div className="bm-countdown" role="timer" aria-label={`Faltam ${parts[0]} dias, ${parts[1]} horas, ${parts[2]} minutos e ${parts[3]} segundos para acabar a Black Musical`}>
+    <div className="bm-countdown" role="timer" aria-label={`Faltam ${parts[0]} dias, ${parts[1]} horas, ${parts[2]} minutos e ${parts[3]} segundos para acabar o Natal Musical`}>
       {parts.map((value, index) => <div key={labels[index]}><strong>{String(value).padStart(2, '0')}</strong><span>{labels[index]}</span></div>)}
     </div>
-    <p className="bm-countdown-caption bm-countdown-after">para acabar a Black Musical</p>
+    <p className="bm-countdown-caption bm-countdown-after">para acabar o Natal Musical</p>
   </div>
 }
 
@@ -49,14 +49,14 @@ export default function BlackMusicalLP() {
     setOpeningGroup(true)
     if (leadTracked.current || typeof window.fbq !== 'function') return
     try {
-      window.fbq('track', 'Lead', { content_name: 'Black Musical - Grupo WhatsApp', content_category: 'blackmusical' })
+      window.fbq('track', 'Lead', { content_name: 'Natal Musical - Grupo WhatsApp', content_category: 'blackmusical' })
       leadTracked.current = true
     } catch { /* Falhas no pixel não devem impedir a abertura do grupo. */ }
   }
 
   useEffect(() => {
     const previous = document.title
-    document.title = 'Black Musical | Chris Busato'
+    document.title = 'Natal Musical | Chris Busato'
     const font = document.createElement('link')
     font.rel = 'stylesheet'
     font.href = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap'
@@ -78,11 +78,11 @@ export default function BlackMusicalLP() {
       </div>
       <section className="bm-content" aria-labelledby="bm-title">
         <header className="bm-brand">Corpo Musical <span>com Chris Busato</span></header>
-        <h1 id="bm-title">Black <em>Musical.</em></h1>
+        <h1 id="bm-title">Natal <em>Musical.</em></h1>
         <h2 className="bm-subtitle">Sua dança tem novos caminhos. E uma oportunidade especial para descobri-los.</h2>
         <p className="bm-intro">Entre no grupo e receba as condições especiais para fazer parte do Corpo Musical, desenvolvendo mais musicalidade, liberdade e expressão na dança.</p>
         <Countdown />
-        <BotaoGrupo aberto={openingGroup} onClick={handleGroupClick} ajuda="As condições da Black Musical serão liberadas no grupo." />
+        <BotaoGrupo aberto={openingGroup} onClick={handleGroupClick} ajuda="As condições do Natal Musical serão liberadas no grupo." />
       </section>
     </div>
 
@@ -104,14 +104,14 @@ export default function BlackMusicalLP() {
       <Comunidade intro={false} eyebrow="Muito mais do que uma plataforma de aulas" titulo={<>Uma experiência completa para <em>aprender, praticar e evoluir.</em></>} />
 
       <section className="bm-oportunidade" aria-labelledby="bm-oport-title"><div className="bm-oportunidade-inner">
-        <span className="bf-eyebrow">Black Musical · a oportunidade</span>
+        <span className="bf-eyebrow">Natal Musical · a oportunidade</span>
         <h2 id="bm-oport-title">Tudo isso pode fazer parte da sua <em>próxima etapa na dança.</em></h2>
-        <p>Se você deseja sair da repetição de passos e desenvolver uma dança com mais liberdade, musicalidade e expressão, <strong>a Black Musical é uma oportunidade especial para começar essa jornada.</strong></p>
+        <p>Se você deseja sair da repetição de passos e desenvolver uma dança com mais liberdade, musicalidade e expressão, <strong>o Natal Musical é uma oportunidade especial para começar essa jornada.</strong></p>
         <p>Estamos preparando condições especiais para você conhecer o Corpo Musical e fazer parte dessa experiência de aprendizagem.</p>
-        <p><strong>E é no grupo exclusivo do WhatsApp que vamos liberar a oportunidade da Black Musical.</strong></p>
+        <p><strong>E é no grupo exclusivo do WhatsApp que vamos liberar a oportunidade do Natal Musical.</strong></p>
         <h3>Entre no grupo e seja um dos primeiros a conhecer as condições especiais.</h3>
         <Countdown />
-        <BotaoGrupo aberto={openingGroup} onClick={handleGroupClick} ajuda="Participação gratuita. Receba os detalhes da Black Musical diretamente no grupo." />
+        <BotaoGrupo aberto={openingGroup} onClick={handleGroupClick} ajuda="Participação gratuita. Receba os detalhes do Natal Musical diretamente no grupo." />
         <footer className="bm-footer"><span />Sua dança tem novos caminhos.<span /></footer>
       </div></section>
     </div>
