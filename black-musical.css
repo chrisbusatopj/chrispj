@@ -99,3 +99,10 @@
 .bm-page--natal .bm-content h1 em { color:#7a1f2b; }
 .bm-page--natal .bm-content h1::after { content:'✦ ❄ ✦'; display:block; margin-top:14px; font:400 16px 'DM Sans',sans-serif; letter-spacing:.5em; color:#c9a46a; }
 @media (max-width:860px) { .bm-page--natal .bm-content { padding-top:64px; } }
+@media(max-width:767px) {
+  .bm-page--natal .bm-layout { position:relative; min-height:0; }
+  .bm-page--natal .bm-photo { position:absolute; top:0; left:0; right:0; height:auto; aspect-ratio:2/3; }
+  .bm-page--natal .bm-photo img { object-position:50% 50%; }
+  .bm-page--natal .bm-photo::after { background:linear-gradient(180deg,rgba(247,239,228,0) 62%,rgba(247,239,228,.85) 76%,#f7efe4 86%); }
+  .bm-page--natal .bm-content { z-index:3; margin-top:calc(100vw * 1.5 * .74); padding-top:0; padding-bottom:40px; }
+}
