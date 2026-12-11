@@ -83,7 +83,6 @@ export default function BlackMusicalLP({ natal = false } = {}) {
         <header className="bm-brand">Corpo Musical <span>com Chris Busato</span></header>
         <h1 id="bm-title">Natal <em>Musical.</em></h1>
         <h2 className="bm-subtitle">Sua dança tem novos caminhos. E uma oportunidade especial para descobri-los.</h2>
-        <p className="bm-intro">Entre no grupo e receba as condições especiais para fazer parte do Corpo Musical, desenvolvendo mais musicalidade, liberdade e expressão na dança.</p>
         <Countdown />
         <BotaoGrupo aberto={openingGroup} onClick={handleGroupClick} ajuda="As condições do Natal Musical serão liberadas no grupo." />
       </section>
