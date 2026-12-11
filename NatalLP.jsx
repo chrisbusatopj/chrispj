@@ -27,7 +27,7 @@ const OFERTA = {
 
 const CORES_LUZ = ['#f4c45e', '#c43c3c', '#f7efe4', '#3f7a52']
 
-function Pisca({ quantidade = 28, className = '' }) {
+export function Pisca({ quantidade = 28, className = '' }) {
   const luzes = useMemo(() => Array.from({ length: quantidade }, (_, i) => ({
     cor: CORES_LUZ[i % CORES_LUZ.length],
     atraso: `${((i * 37) % 23) / 10}s`,
@@ -47,7 +47,7 @@ function Pisca({ quantidade = 28, className = '' }) {
   )
 }
 
-function Neve() {
+export function Neve() {
   const flocos = useMemo(() => Array.from({ length: 36 }, (_, i) => ({
     left: `${(i * 53) % 100}%`,
     tam: 3 + (i % 4) * 2,

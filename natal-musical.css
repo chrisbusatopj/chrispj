@@ -1,0 +1,219 @@
+/* Natal Musical — página de vendas (/natal2). Usa a base do black-musical-oferta.css e o pisca-pisca/neve do natal.css. */
+.nm-page{--nm-vinho:#7a1f2b;--nm-vinho2:#5a1420;--nm-vinho3:#3a0d15;--nm-verde:#24402f;--nm-verde2:#183024;--nm-ouro:#c9a46a;--nm-ouro2:#e8cc9c;--nm-creme:#f7efe4;--accent:#7a1f2b;--cream:#f7efe4}
+.nm-page .bf-eyebrow,.nm-page .bf-ofertas-eyebrow{color:var(--nm-vinho)}
+.nm-page .bf-ofertas-eyebrow:before,.nm-page .bf-ofertas-eyebrow:after{background:var(--nm-ouro)}
+
+/* Botões */
+.nm-page .bf-button{background:linear-gradient(180deg,#9a2c3a,var(--nm-vinho2));box-shadow:0 12px 30px #5a142055,inset 0 1px 0 #ffffff33;transition:transform .2s,box-shadow .2s}
+.nm-page .bf-button:hover{transform:translateY(-2px);box-shadow:0 14px 34px #5a142088,0 0 0 5px #c9a46a33}
+.nm-page .nm-botao--ouro{background:linear-gradient(100deg,#c08f4c,#ddb878 50%,#f3d9a4);color:#2a1d14!important;box-shadow:0 12px 30px #c9a46a55,inset 0 1px 0 #fff8e866}
+.nm-botoes{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:30px}
+.nm-botoes .bf-button{width:100%;max-width:460px;font-size:13px}
+.nm-botoes small{display:block;max-width:460px;font-size:13px;line-height:1.5;color:#e9d3b8}
+
+/* Divisor */
+.nm-divisor{display:block;margin:26px auto 0;color:var(--nm-ouro2);letter-spacing:.6em;font-size:14px}
+
+/* Hero */
+.nm-hero{position:relative;overflow:hidden;padding:110px 24px 84px;text-align:center;color:#fff8ec;background:radial-gradient(80% 60% at 50% 0%,#9a2c3a66,transparent 70%),radial-gradient(60% 50% at 50% 100%,#c9a46a22,transparent 70%),linear-gradient(180deg,var(--nm-vinho2),var(--nm-vinho3) 70%,var(--nm-verde2))}
+.nm-hero-inner{position:relative;z-index:2;max-width:820px;margin:auto}
+.nm-hero .bf-eyebrow{color:var(--nm-ouro2);letter-spacing:.24em}
+.nm-hero h1{margin-top:18px!important;font-size:clamp(32px,5.2vw,58px);line-height:1.14;color:#fff8ec}
+.nm-hero h1 em{color:var(--nm-ouro2);font-style:italic}
+.nm-hero-parenteses{display:block;margin-top:10px;font-size:.5em;font-style:italic;color:#f1e2cc}
+.nm-hero p{margin:20px auto 0!important;max-width:640px;font-size:17px;line-height:1.65;color:#f1e2cc}
+.nm-hero .nm-hero-forte{font-weight:600;color:#fff8ec}
+.nm-vsl{margin:34px auto 0;max-width:400px;border-radius:16px;overflow:hidden;border:3px solid var(--nm-ouro);box-shadow:0 0 0 6px #c9a46a26,0 24px 60px #0008}
+
+/* Seções da base com detalhes natalinos */
+.nm-page .bf-story-intro{background:var(--nm-creme)}
+.nm-page .bf-estados{background:linear-gradient(180deg,#efe2cf,#e9dcc6)}
+.nm-page .bf-estado-musical{background:linear-gradient(160deg,#fffaf2,#f6e7d8);border:2px solid var(--nm-ouro);box-shadow:0 0 0 6px #c9a46a1f,0 18px 40px #3b241826}
+.nm-page .bf-faq summary span,.nm-page .bf-paraquem strong span{color:var(--nm-vinho)}
+.nm-mapa-fim{max-width:720px;margin:36px auto 0!important;font-size:17px;line-height:1.7;color:#5e4e41}
+
+/* Entregáveis */
+.nm-entregaveis{background:radial-gradient(70% 50% at 50% 0%,#36573f,transparent 70%),var(--nm-verde2);color:#fff8ec}
+.nm-entregaveis h2{color:#fff8ec}
+.nm-entregaveis h2 em{color:var(--nm-ouro2)}
+.nm-entregaveis .bf-ofertas-eyebrow{color:var(--nm-ouro2)}
+.nm-entregaveis-intro{max-width:720px;margin:18px auto 34px;font-size:16px;line-height:1.7;color:#e9dcc8}
+.nm-entregaveis-intro p+p{margin-top:8px}
+.nm-entregaveis .bf-comunidade-card{border:2px solid var(--nm-ouro);box-shadow:0 0 0 5px #c9a46a1f,0 20px 44px #0006}
+
+/* Curso Brincando na Música */
+.nm-curso{padding:88px 24px;background:var(--nm-creme);text-align:center}
+.nm-curso-inner{max-width:1040px;margin:auto}
+.nm-curso-topo{margin-top:30px;display:grid;grid-template-columns:340px 1fr;gap:44px;align-items:center;text-align:left}
+.nm-curso-capa{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:3px solid var(--nm-ouro);box-shadow:0 0 0 7px #c9a46a26,0 22px 48px #3b241833}
+.nm-curso-capa--desenho{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:30px;text-align:center;color:#fff8ec;background:radial-gradient(80% 60% at 50% 20%,#a8323f,transparent 70%),linear-gradient(170deg,var(--nm-vinho),var(--nm-vinho3));overflow:hidden}
+.nm-curso-capa--desenho:before{content:'';position:absolute;inset:14px;border:1px solid #e8cc9c88;border-radius:120px 120px 12px 12px}
+.nm-curso-capa-selo{position:absolute;top:24px;padding:6px 14px;border-radius:999px;background:linear-gradient(90deg,#e8cc9c,#c9a466);color:#2a1d14;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.nm-curso-capa-notas{font-size:28px;color:var(--nm-ouro2);letter-spacing:.3em}
+.nm-curso-capa--desenho strong{font:500 40px/1.05 'Playfair Display',Georgia,serif}
+.nm-curso-capa--desenho em{color:var(--nm-ouro2)!important;font-style:italic}
+.nm-curso-capa--desenho small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#e9d3b8}
+.nm-curso-texto h2{font-size:clamp(28px,3.4vw,42px)}
+.nm-curso-texto p{margin-top:14px!important;font-size:17px;line-height:1.7;color:#5e4e41}
+.nm-curso-texto .nm-curso-chamada{padding:18px 20px;border-left:3px solid var(--nm-vinho);background:#fffaf3;border-radius:0 14px 14px 0;color:#3b2418}
+.nm-curso-sub{margin-top:56px!important;font-size:clamp(24px,2.8vw,32px)}
+.nm-curso-cards{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(6,1fr);gap:18px;text-align:left}
+.nm-curso-cards li{grid-column:span 2;position:relative;padding:34px 22px 24px;border-radius:18px;background:#fffaf3;border:1px solid #e6d5bd;outline:2px dashed #c9a46a55;outline-offset:-10px;box-shadow:0 14px 32px #3b24181a}
+.nm-curso-cards li:nth-child(4){grid-column:2/span 2}
+.nm-curso-cards span{position:absolute;top:-16px;left:22px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#b23a48,var(--nm-vinho2));color:#fff3e0;font:700 14px 'Playfair Display',Georgia,serif;box-shadow:0 6px 14px #5a142055}
+.nm-curso-cards strong{display:block;font:600 19px/1.3 'Playfair Display',Georgia,serif;color:#2a1d14}
+.nm-curso-cards p{margin-top:8px!important;font-size:15px;line-height:1.6;color:#5e4e41}
+.nm-curso-frase{margin-top:48px!important;font:500 clamp(24px,3vw,34px)/1.25 'Playfair Display',Georgia,serif}
+.nm-curso-nivel{max-width:680px;margin:14px auto 0!important;font-size:16px;line-height:1.7;color:#5e4e41}
+.nm-destaque{max-width:720px;margin:34px auto 0!important;padding:18px 24px;border-radius:16px;background:linear-gradient(90deg,#f6e4bf,#ecd2a0);border:1px solid var(--nm-ouro);font-size:16px;line-height:1.55;color:#2a1d14;box-shadow:0 12px 28px #c9a46a33}
+.nm-destaque--escuro{background:#ffffff12;border-color:#e8cc9c88;color:#fff3e3;box-shadow:none}
+.nm-destaque--escuro strong{color:var(--nm-ouro2)}
+
+/* Aula especial de Natal */
+.nm-aula{position:relative;overflow:hidden;padding:92px 24px;text-align:center;color:#fff8ec;background:radial-gradient(70% 60% at 50% 0%,#9a2c3a55,transparent 70%),linear-gradient(180deg,var(--nm-vinho2),var(--nm-vinho3))}
+.nm-aula-inner{position:relative;z-index:2;max-width:1040px;margin:auto}
+.nm-aula .bf-ofertas-eyebrow{color:var(--nm-ouro2)}
+.nm-aula-grid{margin-top:30px;display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center;text-align:left}
+.nm-aula-capa{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:3px solid var(--nm-ouro)}
+.nm-aula-capa--desenho{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;text-align:center;background:radial-gradient(70% 55% at 50% 30%,#36573f,transparent 75%),var(--nm-verde2);box-shadow:0 0 0 7px #c9a46a26,0 24px 56px #0008}
+.nm-aula-capa--desenho:before{content:'';position:absolute;inset:14px;border:1px solid #e8cc9c88;border-radius:12px}
+.nm-aula-bola{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6e4bf,#c9a466 60%,#8c6a33);box-shadow:0 0 30px #f4c45e66;position:relative}
+.nm-aula-bola:before{content:'';position:absolute;top:-10px;left:50%;width:14px;height:12px;margin-left:-7px;border-radius:3px;background:#8c6a33}
+.nm-aula-capa--desenho small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--nm-ouro2)}
+.nm-aula-capa--desenho strong{font:500 34px/1.1 'Playfair Display',Georgia,serif;color:#fff8ec}
+.nm-aula-capa--desenho strong em{font-size:1.5em;color:var(--nm-ouro2)!important;font-style:italic}
+.nm-aula-data{padding:7px 16px;border-radius:999px;border:1px solid var(--nm-ouro);font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--nm-ouro2)}
+.nm-aula-texto h2{font-size:clamp(30px,3.8vw,46px);color:#fff8ec}
+.nm-aula-texto h2 em{color:var(--nm-ouro2)}
+.nm-aula-quando{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px!important}
+.nm-aula-quando span{padding:6px 14px;border-radius:999px;background:#ffffff14;border:1px solid #e8cc9c66;font-size:13px;font-weight:600;color:#fff3e3}
+.nm-aula-texto p{margin-top:14px!important;font-size:16px;line-height:1.7;color:#f1e2cc}
+.nm-aula-texto h3{margin-top:24px!important;font-size:21px;color:var(--nm-ouro2)}
+.nm-aula-texto ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.nm-aula-texto li{display:flex;gap:10px;font-size:15px;line-height:1.5;color:#fff3e3}
+.nm-aula-texto li span,.nm-page .bf-oferta li span{color:var(--nm-ouro)}
+.nm-aula-texto .nm-aula-fim{font-style:italic;color:var(--nm-ouro2)}
+
+/* Na prática: 4 etapas */
+.nm-passos{background:var(--nm-creme)}
+.nm-passos .bf-passos-inner{max-width:1100px}
+.nm-passos ol{grid-template-columns:repeat(4,1fr)}
+.nm-passos li{background:#fffaf3;border:1px solid #e6d5bd;outline:2px dashed #c9a46a55;outline-offset:-9px;padding-top:38px}
+.nm-passos .bf-passos-numero{background:radial-gradient(circle at 35% 30%,#b23a48,var(--nm-vinho2))}
+.nm-passos li+li:before{color:var(--nm-vinho)}
+.nm-passos-fim{margin-top:30px!important;font:italic 19px/1.5 'Playfair Display',Georgia,serif;color:var(--nm-vinho)}
+
+/* Depoimentos */
+.nm-page .bf-proof{background:linear-gradient(180deg,#efe2cf,var(--nm-creme))}
+
+/* Último MasterMove */
+.nm-mm{position:relative;padding:0 24px 92px;text-align:center;color:#fff8ec;background:radial-gradient(70% 50% at 50% 10%,#36573f,transparent 70%),var(--nm-verde2)}
+.nm-mm .nt-pisca{margin:0 -24px 44px;width:calc(100% + 48px)}
+.nm-mm-inner{max-width:980px;margin:auto}
+.nm-mm .bf-ofertas-eyebrow{color:var(--nm-ouro2)}
+.nm-mm h2{margin-top:14px!important;font-size:clamp(40px,6vw,68px);color:#fff8ec}
+.nm-mm h2 em,.nm-mm h3 em{color:var(--nm-ouro2)}
+.nm-mm-sub{margin-top:10px!important;font:italic 21px/1.4 'Playfair Display',Georgia,serif;color:var(--nm-ouro2)}
+.nm-mm-inner>p{max-width:760px;margin:16px auto 0!important;font-size:17px;line-height:1.7;color:#e9dcc8}
+.nm-mm-inner>p strong{color:#fff8ec}
+.nm-mm h3{margin:56px auto 0!important;max-width:760px;font-size:clamp(24px,3vw,34px);color:#fff8ec}
+.nm-mm-fotos{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.nm-mm-fotos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;border:2px solid var(--nm-ouro)}
+.nm-mm-numeros{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.nm-mm-numeros li{padding:24px 14px;border-radius:18px;background:#ffffff0f;border:1px solid #e8cc9c55}
+.nm-mm-numeros b{display:block;font:600 48px/1 'Playfair Display',Georgia,serif;color:var(--nm-ouro2)}
+.nm-mm-numeros strong{display:block;margin-top:8px;font-size:15px;color:#fff8ec}
+.nm-mm-numeros small{display:block;margin-top:2px;font-size:13px;color:#d9c8ae}
+.nm-mm-encontro{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;text-align:left}
+.nm-mm-encontro li{position:relative;padding:24px 22px 22px 74px;border-radius:18px;background:var(--nm-creme);color:#2a1d14}
+.nm-mm-encontro span{position:absolute;left:20px;top:22px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#b23a48,var(--nm-vinho2));color:#fff3e0;font:700 14px 'Playfair Display',Georgia,serif}
+.nm-mm-encontro strong{display:block;font:600 19px/1.3 'Playfair Display',Georgia,serif}
+.nm-mm-encontro p{margin-top:6px!important;font-size:15px;line-height:1.6;color:#5e4e41}
+.nm-mm .nm-destaque{margin-top:30px!important}
+.nm-mm .bf-button{display:inline-block;margin-top:30px}
+
+/* Comparativo */
+.nm-tabela{padding:88px 24px;background:var(--nm-creme);text-align:center}
+.nm-tabela-inner{max-width:860px;margin:auto}
+.nm-tabela h2{margin-top:12px!important;font-size:clamp(28px,3.6vw,44px)}
+.nm-tabela-inner>p{max-width:700px;margin:14px auto 0!important;font-size:16px;line-height:1.7;color:#5e4e41}
+.nm-tabela table{width:100%;margin-top:34px;border-collapse:separate;border-spacing:0;background:#fffaf3;border:2px solid var(--nm-ouro);border-radius:20px;overflow:hidden;box-shadow:0 0 0 6px #c9a46a1f,0 18px 40px #3b24181f;font-size:15px}
+.nm-tabela th,.nm-tabela td{padding:13px 16px;border-bottom:1px solid #eadcc6}
+.nm-tabela thead th{background:var(--nm-vinho2);color:#fff8ec;font:600 16px 'Playfair Display',Georgia,serif}
+.nm-tabela thead th:last-child{background:var(--nm-verde2);color:var(--nm-ouro2)}
+.nm-tabela tbody th{text-align:left;font-weight:500;color:#2a1d14}
+.nm-tabela td{width:22%;text-align:center}
+.nm-tabela td:last-child{background:#24402f0d}
+.nm-tabela tbody tr:last-child>*{border-bottom:0}
+.nm-tabela-presencial th{font-weight:700!important}
+.nm-sim{color:var(--nm-verde);font-weight:700;font-size:18px}
+.nm-nao{color:#b9a487}
+
+/* Ofertas */
+.nm-ofertas{position:relative;overflow:hidden;background:radial-gradient(70% 40% at 50% 0%,#36573f,transparent 70%),var(--nm-verde2);color:#fff8ec;scroll-margin-top:0}
+.nm-ofertas>*{position:relative;z-index:2}
+.nm-ofertas .nt-neve{z-index:1}
+.nm-ofertas .bf-ofertas-head h2{color:#fff8ec}
+.nm-ofertas .bf-ofertas-head h2 em{color:var(--nm-ouro2)}
+.nm-ofertas .bf-ofertas-head p{color:#e9dcc8}
+.nm-ofertas .bf-ofertas-head p strong{color:var(--nm-ouro2)}
+.nm-ofertas .bf-ofertas-eyebrow{color:var(--nm-ouro2)}
+.nm-ofertas .bf-ofertas-rodape{color:#d9c8ae}
+.nm-ofertas .bf-ofertas-head p+p{margin-top:10px}
+.nm-modalidade{max-width:760px;margin:64px auto 52px;text-align:center;scroll-margin-top:24px}
+.nm-modalidade>span{display:inline-block;padding:6px 16px;border-radius:999px;border:1px solid var(--nm-ouro);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--nm-ouro2)}
+.nm-modalidade h3{margin-top:14px!important;font-size:clamp(28px,3.4vw,40px);color:#fff8ec}
+.nm-modalidade h3 em{color:var(--nm-ouro2)}
+.nm-modalidade p{margin-top:10px!important;font-size:16px;line-height:1.6;color:#e9dcc8}
+.nm-page .bf-oferta-lista-titulo{margin-top:18px}
+.nm-oferta-presente{background:radial-gradient(100% 60% at 50% 0%,#a8323f,transparent 70%),linear-gradient(170deg,#8a2533,var(--nm-vinho2))!important;border:2px solid var(--nm-ouro)!important;box-shadow:0 30px 70px #0008,0 0 0 8px #c9a46a1f!important}
+.nm-oferta-presente .nt-laco--grande{top:-46px}
+.nm-oferta-presente .bf-oferta-badge{top:-13px}
+.nm-oferta-presente .bf-oferta-x{color:#f1e2cc}
+.nm-badge-claro{white-space:nowrap}
+.nm-ofertas .bf-oferta--casal{background:radial-gradient(100% 60% at 50% 0%,#a8323f,transparent 70%),linear-gradient(170deg,#8a2533,var(--nm-vinho2));border-color:var(--nm-ouro)}
+
+/* Final */
+.nm-final{position:relative;overflow:hidden;padding:0 24px 80px;text-align:center;color:#fff8ec;background:radial-gradient(80% 60% at 50% 100%,#c9a46a22,transparent 70%),linear-gradient(180deg,var(--nm-vinho2),var(--nm-vinho3))}
+.nm-final>.nt-pisca{margin:0 -24px 44px;width:calc(100% + 48px)}
+.nm-final-inner{position:relative;z-index:2;max-width:760px;margin:auto}
+.nm-final .bf-eyebrow{color:var(--nm-ouro2)}
+.nm-final h2{margin-top:14px!important;font-size:clamp(30px,4.4vw,50px);color:#fff8ec}
+.nm-final h2 em{color:var(--nm-ouro2)}
+.nm-final p{margin-top:16px!important;font-size:17px;line-height:1.7;color:#f1e2cc}
+.nm-final .nm-final-forte{font:italic 22px/1.45 'Playfair Display',Georgia,serif;color:var(--nm-ouro2)}
+.nm-page .bf-footer{background:var(--nm-vinho3);color:#d9c3a6}
+
+@media(max-width:860px){
+  .nm-curso-topo,.nm-aula-grid{grid-template-columns:1fr;text-align:center}
+  .nm-curso-capa,.nm-aula-capa{max-width:300px;margin:auto}
+  .nm-curso-texto .nm-curso-chamada{text-align:left}
+  .nm-aula-quando{justify-content:center}
+  .nm-aula-texto ul{text-align:left}
+  .nm-curso-cards{grid-template-columns:1fr 1fr}
+  .nm-curso-cards li,.nm-curso-cards li:nth-child(4){grid-column:auto}
+  .nm-curso-cards li:nth-child(5){grid-column:1/-1}
+  .nm-passos ol{grid-template-columns:1fr 1fr;gap:34px 20px}
+  .nm-passos li+li:before{display:none}
+  .nm-mm-numeros{grid-template-columns:1fr 1fr}
+  .nm-mm-encontro{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .nm-hero{padding:96px 18px 64px}
+  .nm-hero p{font-size:16px}
+  .nm-curso,.nm-aula,.nm-tabela{padding:60px 18px}
+  .nm-mm{padding:0 18px 64px}
+  .nm-mm .nt-pisca,.nm-final>.nt-pisca{margin:0 -18px 36px;width:calc(100% + 36px)}
+  .nm-curso-cards{grid-template-columns:1fr;gap:28px}
+  .nm-curso-cards li:nth-child(5){grid-column:auto}
+  .nm-passos ol{grid-template-columns:1fr}
+  .nm-mm-numeros b{font-size:38px}
+  .nm-tabela table{font-size:13px}
+  .nm-tabela th,.nm-tabela td{padding:11px 10px}
+  .nm-tabela thead th{font-size:13px}
+  .nm-modalidade{margin:48px auto 56px}
+  .nm-badge-claro{white-space:normal;width:max-content;max-width:90%}
+}
+.nm-page{--ouro:#c9a46a;--vinho2:#5a1420}
+.nm-page .bf-oferta:not(.bf-oferta--anual):not(.nm-oferta-presente) .bf-oferta-x{color:#6e5a48}
+.nm-oferta-presente .nt-laco--grande::before,.nm-oferta-presente .nt-laco--grande::after{border-color:#e8cc9c;background:#c9a46a55}

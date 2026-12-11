@@ -89,3 +89,13 @@
   .bm-mudar-inner>img{order:-1;aspect-ratio:4/3}
   .bm-oportunidade{padding:60px 18px}
 }
+
+/* Versão natalina da página do grupo (/natal) */
+.bm-page--natal { --bm-accent:#7a1f2b; position:relative; background:#f7efe4; }
+.bm-page--natal .bm-pisca { position:absolute; top:0; left:0; z-index:5; }
+.bm-page--natal .bm-photo .nt-neve { z-index:2; }
+.bm-page--natal .bm-button { background:linear-gradient(180deg,#9a2c3a,#5a1420); box-shadow:0 12px 28px #5a142055; }
+.bm-page--natal .bm-button:hover { background:linear-gradient(180deg,#8a2533,#4a101a); }
+.bm-page--natal .bm-content h1 em { color:#7a1f2b; }
+.bm-page--natal .bm-content h1::after { content:'✦ ❄ ✦'; display:block; margin-top:14px; font:400 16px 'DM Sans',sans-serif; letter-spacing:.5em; color:#c9a46a; }
+@media (max-width:860px) { .bm-page--natal .bm-content { padding-top:64px; } }

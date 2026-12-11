@@ -38,8 +38,8 @@
   | `/black` e `/blackmusical-espera` | Página do **grupo de WhatsApp** da Black, com contagem regressiva (`BlackMusicalLP.jsx`) |
   | `/corpomusical` | Tela de escolha entre online e MasterMove (`PropostaLP escolherModalidade`). Quem escolhe o MasterMove vai para `/mastermove`. `/corpomusical#presencial` continua abrindo a página do MasterMove. |
   | `/corpomusical1`, `/corpomusical2` e `/corpomusical3` | Variações da proposta |
-| `/natal` | Página do **grupo de WhatsApp do Natal Musical** (`BlackMusicalLP.jsx`, a mesma do `/black`, com os textos trocados para "Natal Musical" em 10/12/2026). |
-| `/natal2` | **Protótipo** da página de Natal (`NatalLP.jsx` + `natal.css`). Oferta provisória = gravação do Brincando na Música (R$ 67); trocar o objeto `OFERTA` no topo do arquivo quando a oferta real existir. |
+| `/natal` | Página dos **anúncios**: grupo de WhatsApp do Natal Musical (`BlackMusicalLP natal`), com pisca-pisca e neve. A mesma página, sem o visual de Natal, abre em `/black`. |
+| `/natal2` | **Página de vendas do Natal Musical** (`NatalMusicalLP.jsx` + `natal-musical.css`, copy do PDF LANDING_PAGE_NATAL de 11/12/2026). Usa os checkouts da Black (`server/blackmusical.js`, mesmos preços). Capa do curso Brincando na Música, capa da aula de Natal e fotos do MasterMove presencial: preencher o objeto `MIDIAS` no topo do arquivo. |
 
 - **Arquivos que NÃO vão para o GitHub** (pelo `.gitignore`):
   - `.env.local`: credenciais locais. **Não abrir, não commitar, não colar em chat.** Copiar à mão para o notebook.

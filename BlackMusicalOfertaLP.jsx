@@ -55,18 +55,18 @@ export function TrilhaFases() {
   </li>)}</ol>
 }
 
-const vturbScript = id => `https://scripts.converteai.net/f83d06f7-a6e5-470f-be16-2373cdb1707e/players/${id}/v4/player.js`
+export const vturbScript = id => `https://scripts.converteai.net/f83d06f7-a6e5-470f-be16-2373cdb1707e/players/${id}/v4/player.js`
 
-const videosDepoimento = [
+export const videosDepoimento = [
   { id: '6af4d34a194e478d8d23515d', proporcao: '177.77777777777777%' },
   { id: '6af4d338194e478d8d23514b', proporcao: '176.02131438721136%' },
   { id: '6af5b4a1a8bc6817087a74a3', proporcao: '177.77777777777777%' },
 ]
 
-function Depoimentos() {
+export function Depoimentos({ eyebrow = 'Depoimentos' } = {}) {
   const trilha = useRef(null)
   const mover = sentido => trilha.current?.scrollBy({ left: sentido * trilha.current.clientWidth * 0.8, behavior: 'smooth' })
-  return <section className="bf-proof" aria-labelledby="bf-proof-title"><div className="bf-proof-heading"><span className="bf-eyebrow">Depoimentos</span><h2 id="bf-proof-title">Quem já começou a viver <em>essa transformação</em></h2><p className="bf-proof-sub">Conheça as experiências de quem está desenvolvendo uma nova relação com a música, com o corpo e com a dança.</p><div className="bf-proof-controls"><button type="button" aria-label="Depoimento anterior" onClick={() => mover(-1)}>←</button><button type="button" aria-label="Próximo depoimento" onClick={() => mover(1)}>→</button></div></div><div ref={trilha} className="bf-proof-videos" tabIndex={0} aria-label="Depoimentos em vídeo, deslize para ver mais">{videosDepoimento.map(video => <div key={video.id} className="bf-proof-video"><vturb-smartplayer id={`vid-${video.id}`} style={{ display: 'block', margin: '0 auto', width: '100%', maxWidth: '400px' }}><div className="vturb-player-placeholder" style={{ position: 'relative', width: '100%', padding: `${video.proporcao} 0 0`, zIndex: 0, backgroundColor: 'black' }}></div></vturb-smartplayer></div>)}</div></section>
+  return <section className="bf-proof" aria-labelledby="bf-proof-title"><div className="bf-proof-heading"><span className="bf-eyebrow">{eyebrow}</span><h2 id="bf-proof-title">Quem já começou a viver <em>essa transformação</em></h2><p className="bf-proof-sub">Conheça as experiências de quem está desenvolvendo uma nova relação com a música, com o corpo e com a dança.</p><div className="bf-proof-controls"><button type="button" aria-label="Depoimento anterior" onClick={() => mover(-1)}>←</button><button type="button" aria-label="Próximo depoimento" onClick={() => mover(1)}>→</button></div></div><div ref={trilha} className="bf-proof-videos" tabIndex={0} aria-label="Depoimentos em vídeo, deslize para ver mais">{videosDepoimento.map(video => <div key={video.id} className="bf-proof-video"><vturb-smartplayer id={`vid-${video.id}`} style={{ display: 'block', margin: '0 auto', width: '100%', maxWidth: '400px' }}><div className="vturb-player-placeholder" style={{ position: 'relative', width: '100%', padding: `${video.proporcao} 0 0`, zIndex: 0, backgroundColor: 'black' }}></div></vturb-smartplayer></div>)}</div></section>
 }
 
 // Capas das aulas temáticas: quando tiver as imagens, importe e coloque no lugar do null.
@@ -88,7 +88,7 @@ function GrupoWhatsApp() {
   </div>
 }
 
-function AulasTematicas() {
+export function AulasTematicas() {
   return <ul className="bf-temas" aria-label="Aulas temáticas disponíveis">{aulasTematicas.map(({ titulo: aula, capa }, i) => <li key={aula} className={`bf-tema${capa ? ' bf-tema--capa' : ''}`}>
     {capa && <img className="bf-tema-capa" src={capa} alt="" loading="lazy" decoding="async" />}
     <span className="bf-tema-play" aria-hidden="true">▶</span>
@@ -100,7 +100,7 @@ function AulasTematicas() {
 // Foto da banda da Sessão 4.
 const imagemBanda = bandaBaseMusical
 
-function Secao5() {
+export function Secao5() {
   const etapas = [
     { rotulo: '01 — Música', titulo: 'Você começa a compreender o que está ouvindo.', texto: 'Aprende a reconhecer o pulso, os tempos, as pausas e as possibilidades que a música oferece, em vez de depender apenas de contagens ou sequências prontas.', foto: trilhaFase1 },
     { rotulo: '02 — Corpo e movimento', titulo: 'Você desenvolve recursos para transformar música em movimento.', texto: 'Trabalha a organização do corpo, amplia suas possibilidades de movimento e experimenta formas de improvisar, criar e se expressar musicalmente.', foto: trilhaFase3 },
@@ -146,7 +146,7 @@ const modulosTrilha = [
   ['Fase 4', 'Consciência Relacional', 13],
 ]
 
-function FasesMini() {
+export function FasesMini() {
   return <ol className="bf-fases-mini" aria-label="As 6 fases da trilha">{fases.map(item => <li key={item.fase}><img src={item.imagem} alt="" loading="lazy" decoding="async" /><span className="bf-fases-mini-texto"><small>Fase {item.fase}</small><strong>{item.titulo}</strong></span></li>)}</ol>
 }
 
@@ -154,7 +154,7 @@ function ModulosTrilha() {
   return <ul className="bf-modulos" aria-label="Módulos da trilha na plataforma">{modulosTrilha.map(([fase, nome]) => <li key={nome}><span className="bf-modulos-fase">{fase}</span><strong>{nome}</strong></li>)}</ul>
 }
 
-function GrupoWhatsAppMini() {
+export function GrupoWhatsAppMini() {
   return <div className="bf-wpp-mini"><img src={grupoAvatar} alt="" loading="lazy" decoding="async" /><div><strong>Online | Corpo Musical 💛</strong><small>Grupo na comunidade "Alunos | Corpo Musical" · 66 membros</small></div></div>
 }
 
@@ -178,7 +178,7 @@ const paraQuem = [
   { titulo: 'Aproveitar e sentir mais cada dança', texto: 'Sentir-se mais seguro para experimentar, se conectar com a música e dialogar com o outro sem ficar o tempo todo preocupado em acertar.', icone: 'M12 20s-7-4.5-9-9a4.5 4.5 0 0 1 9-2 4.5 4.5 0 0 1 9 2c-2 4.5-9 9-9 9Z' },
 ]
 
-const icones = {
+export const icones = {
   cerebro: 'M12 4.5a3.5 3.5 0 0 0-6.6 1.6A3.5 3.5 0 0 0 4 12.5a3.5 3.5 0 0 0 3 5.4A3 3 0 0 0 12 19.5zM12 4.5a3.5 3.5 0 0 1 6.6 1.6A3.5 3.5 0 0 1 20 12.5a3.5 3.5 0 0 1-3 5.4 3 3 0 0 1-5 1.6M12 4.5v15M8 9.5c1 0 2 .7 2 2M16 9.5c-1 0-2 .7-2 2',
   lista: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
   escudo: 'M12 21.5s7.5-3.7 7.5-9.5V5.5L12 2.5l-7.5 3V12c0 5.8 7.5 9.5 7.5 9.5zM12 8.5v6M9 11.5h6',
@@ -202,11 +202,11 @@ const estadosCorpo = [
   { n: 4, titulo: 'Sensível Desorganizado', sub: 'Sente, mas não sustenta o que sente.', foto: estado4, itens: [['coracao', 'Sente intensamente e se entrega.'], ['cadeado', 'Se sente reprimida quando está com o outro.'], ['bussola', 'Se perde, se desorienta e não encontra direção.']] },
 ]
 
-function EstadosCorpo() {
+export function EstadosCorpo({ estados = estadosCorpo } = {}) {
   return <section className="bf-estados" aria-labelledby="bf-estados-title"><div className="bf-estados-inner">
     <span className="bf-eyebrow">Os 4 estados do corpo na dança</span>
     <h2 id="bf-estados-title">Não são tipos de pessoas. <em>São estados que todos nós acessamos.</em></h2>
-    <ol className="bf-estados-grid">{estadosCorpo.map(e => <li key={e.n} className="bf-estado">
+    <ol className="bf-estados-grid">{estados.map(e => <li key={e.n} className="bf-estado">
       <div className="bf-estado-texto">
         <div className="bf-estado-topo"><span className="bf-estado-num">{e.n}</span><div><h3>{e.titulo}</h3>{e.sub && <p className="bf-estado-sub">{e.sub}</p>}</div></div>
         <ul>{e.itens.map(([icone, texto]) => <li key={texto}><span className="bf-estado-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={icones[icone]} /></svg></span>{texto}</li>)}</ul>
@@ -223,7 +223,7 @@ function EstadosCorpo() {
   </div></section>
 }
 
-function ParaQuem() {
+export function ParaQuem() {
   return <ul className="bf-paraquem">{paraQuem.map((item, i) => <li key={item.titulo}>
     <span className="bf-paraquem-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={item.icone} /></svg></span>
     <div><strong><span>{String(i + 1).padStart(2, '0')}</span> {item.titulo}</strong><p>{item.texto}</p></div>
@@ -272,7 +272,7 @@ function MasterMoveComo() {
   </div></section>
 }
 
-function Compra({ escolha, onClose }) {
+export function Compra({ escolha, onClose, campanha = 'Black Musical', rotulos = null, prefixoLead = 'blackmusical_' }) {
   const dialog = useRef(null)
   const id = useRef(crypto.randomUUID())
   const enviando = useRef(false)
@@ -315,17 +315,17 @@ function Compra({ escolha, onClose }) {
       }
       // Salva o lead na planilha sem segurar o redirecionamento; o sendBeacon sobrevive à troca de página.
       try {
-        const lead = new Blob([JSON.stringify({ id: id.current, nome: form.get('nome'), telefone: normalizarTelefone(telefone), plano: 'blackmusical_' + escolha.plano + (data.elegivel ? '_aluno' : '') })], { type: 'application/json' })
+        const lead = new Blob([JSON.stringify({ id: id.current, nome: form.get('nome'), telefone: normalizarTelefone(telefone), plano: prefixoLead + escolha.plano + (data.elegivel ? '_aluno' : '') })], { type: 'application/json' })
         if (!navigator.sendBeacon?.('/api/leads-assinatura', lead)) fetch('/api/leads-assinatura', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: lead, keepalive: true }).catch(() => {})
       } catch { /* Não bloquear o pagamento. */ }
-      try { window.fbq?.('track', 'Lead', { content_name: `Black Musical - ${escolha.plano}`, content_category: data.elegivel ? 'aluno' : 'novo_aluno' }) } catch { /* Não bloquear pagamento por falha no pixel. */ }
+      try { window.fbq?.('track', 'Lead', { content_name: `${campanha} - ${escolha.plano}`, content_category: data.elegivel ? 'aluno' : 'novo_aluno' }) } catch { /* Não bloquear pagamento por falha no pixel. */ }
       window.location.assign(destination.href)
     } catch (error) { setErro(error.name === 'TimeoutError' ? 'O envio demorou mais que o esperado. Tente novamente.' : error.message) }
     finally { enviando.current = false; setOcupado(false) }
   }
   return <dialog className="bf-dialog" ref={dialog} aria-labelledby="bf-dialog-title" onCancel={event => { if (ocupado) event.preventDefault(); else onClose() }}>
     <button className="bf-close" onClick={onClose} disabled={ocupado} aria-label="Fechar">×</button>
-    <span className="bf-eyebrow">{aluno ? 'Já sou aluno ou ex-aluno' : escolha.plano === 'mastermove_casal' ? 'MasterMove casal · Black Musical' : escolha.plano === 'mastermove' ? 'MasterMove presencial · Black Musical' : escolha.plano === 'anual' ? 'Anual especial · 15 meses de acesso' : 'Semestral especial · 6 meses de acesso'}</span>
+    <span className="bf-eyebrow">{aluno ? 'Já sou aluno ou ex-aluno' : rotulos?.[escolha.plano] ? rotulos[escolha.plano] : escolha.plano === 'mastermove_casal' ? 'MasterMove casal · Black Musical' : escolha.plano === 'mastermove' ? 'MasterMove presencial · Black Musical' : escolha.plano === 'anual' ? 'Anual especial · 15 meses de acesso' : 'Semestral especial · 6 meses de acesso'}</span>
     <h2 id="bf-dialog-title">{aluno ? 'Sua condição para ampliar o acesso' : 'Sua próxima dança começa aqui.'}</h2>
     <p>{aluno ? 'Use seu e-mail de cadastro para validar sua condição de aluno ou ex-aluno.' : 'Deixe seu nome e WhatsApp para seguir ao pagamento.'}</p>
     <form onSubmitCapture={enviar} aria-busy={ocupado}>
