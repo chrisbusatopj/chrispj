@@ -344,12 +344,13 @@ export function Compra({ escolha, onClose, campanha = 'Black Musical', rotulos =
 
 export default function BlackMusicalOfertaLP({ modo = 'online' } = {}) {
   const mm = modo === 'mastermove'
+  const vslId = mm ? '6b1d4b2b173190be2cac8b7c' : '6af4d1a9aafdc81a284bc770'
   const [escolha, setEscolha] = useState(null)
   const [mobile, setMobile] = useState(() => window.innerWidth < 768)
   useEffect(() => {
     const old = document.title
     document.title = mm ? 'MasterMove · Black Musical | Chris Busato' : 'Black Musical | Chris Busato'
-    for (const playerId of ['6af4d1a9aafdc81a284bc770', ...videosDepoimento.map(video => video.id)]) {
+    for (const playerId of [vslId, ...videosDepoimento.map(video => video.id)]) {
       const src = vturbScript(playerId)
       if (!document.querySelector(`script[src="${src}"]`)) { const script = document.createElement('script'); script.src = src; script.async = true; document.head.appendChild(script) }
     }
@@ -359,7 +360,7 @@ export default function BlackMusicalOfertaLP({ modo = 'online' } = {}) {
   }, [])
   return <main className="bf-page">
     <section className="bf-hero" id="inicio" style={{ backgroundImage: `linear-gradient(180deg, rgba(241,235,226,.9), rgba(241,235,226,.72) 45%, #f1ebe2), url(${fundoHero})` }}>
-      <div className="bf-hero-copy"><span className="bf-eyebrow">{mm ? 'Black Musical · MasterMove presencial' : 'Black Musical · com Chris Busato'}</span><h1>Black <em>Musical.</em></h1>{mm && <p className="bf-hero-mm">MasterMove presencial em São Paulo <b>+ todo o online do Corpo Musical incluso, por 15 meses.</b></p>}<div className="bf-vsl"><vturb-smartplayer id="vid-6af4d1a9aafdc81a284bc770" style={{ display: 'block', margin: '0 auto', width: '100%', maxWidth: '400px' }}><div className="vturb-player-placeholder" style={{ position: 'relative', width: '100%', padding: '177.77777777777777% 0 0', zIndex: 0, backgroundColor: 'black' }}></div></vturb-smartplayer></div><a className="bf-button" href="#como-transforma">Quero fazer parte →</a><small>{mm ? 'Aplicação presencial + todo o online incluso.' : 'Uma jornada para dançar além dos passos.'}</small></div>
+      <div className="bf-hero-copy"><span className="bf-eyebrow">{mm ? 'Black Musical · MasterMove presencial' : 'Black Musical · com Chris Busato'}</span><h1>Black <em>Musical.</em></h1>{mm && <p className="bf-hero-mm">MasterMove presencial em São Paulo <b>+ todo o online do Corpo Musical incluso, por 15 meses.</b></p>}<div className="bf-vsl"><vturb-smartplayer id={`vid-${vslId}`} style={{ display: 'block', margin: '0 auto', width: '100%', maxWidth: '400px' }}><div className="vturb-player-placeholder" style={{ position: 'relative', width: '100%', padding: '177.77777777777777% 0 0', zIndex: 0, backgroundColor: 'black' }}></div></vturb-smartplayer></div><a className="bf-button" href="#como-transforma">Quero fazer parte →</a><small>{mm ? 'Aplicação presencial + todo o online incluso.' : 'Uma jornada para dançar além dos passos.'}</small></div>
 
     </section>
     <section className="bf-story bf-story-intro"><div className="bf-story-inner"><span className="bf-eyebrow">Black Musical</span><h2>A dança é muito mais do que aprender passos.<br /><em className="bf-em-forte">Ela é sobre sentir e saber expressar.</em></h2><div className="bf-story-copy"><h3 className="bf-story-lead">Uma nova relação com a dança começa pela música e pela compreensão da sua estrutura.</h3><p><strong>Você não precisa acumular mais passos e sequências para conseguir improvisar, brincar com a música e desenvolver uma dança mais fluida.</strong></p><p>No Corpo Musical, você aprende a compreender a música e a desenvolver recursos próprios para construir uma dança mais livre, expressiva e musical.</p><p className="bf-story-emphasis"><strong>Um caminho que parte da música, e não dos passos.</strong></p></div></div></section>

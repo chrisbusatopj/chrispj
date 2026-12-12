@@ -68,7 +68,7 @@
   - **Área de membros na Cakto (Members V3):** "Área de membros de Black Musical", id `610391a9-fe86-4068-a878-f0d0fbd3b250`. A Cakto está conectada ao Claude como conector (OAuth, conta da Chris).
   - **Área de membros na Kiwify** (Programa O Corpo Musical, conta da Chris, acessada por um perfil do Chrome logado nela): https://dashboard.kiwify.com/members-area/75627e30-0b41-401d-8db6-30d13067ae9c/editor
   - **Briefing da Black** (Google Doc, "Segunda página" = copy do `/black`): https://docs.google.com/document/d/1-kdpwcyhQGdD1Ay4b2K2R2LByK31MM1k70S5uZv_b9U
-  - **VSL da Black** (vturb): player `vid-6af4d1a9aafdc81a284bc770`. A página do MasterMove usa a mesma VSL. Ainda não existe uma VSL própria do MasterMove.
+  - **VSL da Black** (vturb): player `vid-6af4d1a9aafdc81a284bc770`. A página do MasterMove (`/mastermove`) usa a VSL própria `vid-6b1d4b2b173190be2cac8b7c` (desde 12/12/2026).
   - **Meta Ads:** campanha `[⏳] [LEADS ][GRUPO BLACK MUSICAL]`, com orçamento de R$ 100/dia, anúncio → `/black` → grupo. Conta de anúncios: **A CONFIRMAR**.
   - **Leads:** são gravados numa planilha via Google Apps Script (variável `LEADS_GOOGLE_SCRIPT_URL`).
   - **Automações:**
