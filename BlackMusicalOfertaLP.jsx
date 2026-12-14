@@ -175,7 +175,7 @@ const paraQuem = [
   { titulo: 'Compreender melhor a música', texto: 'Reconhecer o ritmo, as pausas, os instrumentos e as possibilidades que cada música oferece.', icone: 'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z' },
   { titulo: 'Improvisar e criar', texto: 'Aprender a brincar com a música e explorar diferentes possibilidades de movimento, sem ficar preso às mesmas sequências.', icone: 'M12 3v4m0 10v4M3 12h4m10 0h4M6 6l2.5 2.5m7 7L18 18M6 18l2.5-2.5m7-7L18 6' },
   { titulo: 'Desenvolver mais fluidez e expressão', texto: 'Movimentar-se com mais naturalidade, encontrando maneiras de expressar aquilo que escuta e sente.', icone: 'M2 12c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-3 5 0M2 17c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-3 5 0M2 7c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-3 5 0' },
-  { titulo: 'Aproveitar e sentir mais cada dança', texto: 'Sentir-se mais seguro para experimentar, se conectar com a música e dialogar com o outro sem ficar o tempo todo preocupado em acertar.', icone: 'M12 20s-7-4.5-9-9a4.5 4.5 0 0 1 9-2 4.5 4.5 0 0 1 9 2c-2 4.5-9 9-9 9Z' },
+  { titulo: 'Aproveitar e sentir mais cada dança', texto: 'Sentir-se mais seguro para experimentar, conectar-se com a música e dialogar com o outro, sem ficar o tempo todo preocupado em acertar.', icone: 'M12 20s-7-4.5-9-9a4.5 4.5 0 0 1 9-2 4.5 4.5 0 0 1 9 2c-2 4.5-9 9-9 9Z' },
 ]
 
 export const icones = {

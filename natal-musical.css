@@ -277,3 +277,8 @@
 .nm-mm-h2-menor{font-size:clamp(28px,3.8vw,44px)!important}
 .nm-page--mm .nm-hero h1 em{font-size:1.1em}
 @media(max-width:560px){.nm-sp{padding:56px 14px}.nm-sp-card{padding:44px 18px;border-radius:22px}}
+.nm-presente-tag{display:inline-block;margin-bottom:6px;padding:4px 12px;border-radius:999px;background:#7a1f2b;color:#fff3e3;font-size:11px;font-weight:700;letter-spacing:.06em}
+.nm-por-pessoa{margin-top:2px!important;font-weight:600}
+.nm-sp-sub{margin:8px auto 0!important;font:italic 20px/1.4 'Playfair Display',Georgia,serif!important;color:var(--nm-ouro2)!important}
+.nm-hero-eyebrow{display:block;margin-top:14px;color:var(--nm-ouro2)!important;letter-spacing:.2em}
+.nm-final-eyebrow{display:block;margin-top:10px;color:var(--nm-ouro2)!important}
