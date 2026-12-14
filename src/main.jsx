@@ -43,7 +43,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         <Route path="/natal2" element={<NatalMusicalLP />} />
         <Route path="/blackmusical" element={<BlackMusicalOfertaLP />} />
         <Route path="/black2" element={<BlackMusicalOfertaLP />} />
-        <Route path="/mastermove" element={<BlackMusicalOfertaLP modo="mastermove" />} />
+        <Route path="/mastermove" element={<NatalMusicalLP modo="mastermove" />} />
+        <Route path="/mastermove-black" element={<BlackMusicalOfertaLP modo="mastermove" />} />
         <Route path="/black" element={<BlackMusicalLP />} />
         <Route path="/blackmusical-espera" element={<BlackMusicalLP />} />
         <Route path="/" element={<BrincandoNaMusicaLP semLotes gravacao />} />

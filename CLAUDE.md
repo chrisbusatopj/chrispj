@@ -34,12 +34,13 @@
   | `/admin` | Painel de alunos e pagamentos (`?secret=`) |
   | `/up` | Caixa Secreta |
   | `/blackmusical` e `/black2` | Página de **oferta** da Black, online (`BlackMusicalOfertaLP.jsx`) |
-  | `/mastermove` | Página da Black do **MasterMove** (`BlackMusicalOfertaLP` com `modo="mastermove"`) |
+  | `/mastermove` | **O Último MasterMove — versão Natal** (`NatalMusicalLP` com `modo="mastermove"`, desde 14/12/2026): mesma decoração e copy do `/natal2`, VSL própria do MasterMove, só as ofertas presenciais (Individual e Casal) e comparativo online × presencial. Link "Não é de São Paulo?" leva ao `/natal2`. |
+  | `/mastermove-black` | Página antiga da Black do MasterMove (`BlackMusicalOfertaLP modo="mastermove"`, com "15 meses"), guardada só como referência. |
   | `/black` e `/blackmusical-espera` | Página do **grupo de WhatsApp** da Black, com contagem regressiva (`BlackMusicalLP.jsx`) |
   | `/corpomusical` | Tela de escolha entre online e MasterMove (`PropostaLP escolherModalidade`). Quem escolhe o MasterMove vai para `/mastermove`. `/corpomusical#presencial` continua abrindo a página do MasterMove. |
   | `/corpomusical1`, `/corpomusical2` e `/corpomusical3` | Variações da proposta |
 | `/natal` | Página dos **anúncios**: grupo de WhatsApp do Natal Musical (`BlackMusicalLP natal`), com pisca-pisca e neve. A mesma página, sem o visual de Natal, abre em `/black`. |
-| `/natal2` | **Página de vendas do Natal Musical** (`NatalMusicalLP.jsx` + `natal-musical.css`, copy do PDF LANDING_PAGE_NATAL de 11/12/2026). Usa os checkouts da Black (`server/blackmusical.js`, mesmos preços). Capa do curso Brincando na Música, capa da aula de Natal e fotos do MasterMove presencial: preencher o objeto `MIDIAS` no topo do arquivo. Elementos natalinos (14/12/2026, inspirados na página "Natal Magnético"): guirlanda própria `images/guirlanda-natal.webp` (desenhada por código, não copiada), flocos ❄ caindo, logo "Natal Musical" com bola pendurada, selo "🎁 O Natal Musical chegou!", entregáveis numerados como presentes, barra de progresso e chamada final em card escuro. |
+| `/natal2` | **Página de vendas do Natal Musical — só o online** (Semestral e Anual; desde 14/12/2026 sem as ofertas do MasterMove). O botão "Sou de São Paulo — quero o presencial" e o card "Mora em São Paulo?" levam ao `/mastermove` com as UTMs. (`NatalMusicalLP.jsx` + `natal-musical.css`, copy do PDF LANDING_PAGE_NATAL de 11/12/2026). Usa os checkouts da Black (`server/blackmusical.js`, mesmos preços). Capa do curso Brincando na Música, capa da aula de Natal e fotos do MasterMove presencial: preencher o objeto `MIDIAS` no topo do arquivo. Elementos natalinos (14/12/2026, inspirados na página "Natal Magnético"): guirlanda própria `images/guirlanda-natal.webp` (desenhada por código, não copiada), flocos ❄ caindo, logo "Natal Musical" com bola pendurada, selo "🎁 O Natal Musical chegou!", entregáveis numerados como presentes, barra de progresso e chamada final em card escuro. |
 
 - **Arquivos que NÃO vão para o GitHub** (pelo `.gitignore`):
   - `.env.local`: credenciais locais. **Não abrir, não commitar, não colar em chat.** Copiar à mão para o notebook.

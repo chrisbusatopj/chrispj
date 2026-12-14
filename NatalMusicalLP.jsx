@@ -25,6 +25,9 @@ const MIDIAS = {
 }
 
 const VSL = '6af4d1a9aafdc81a284bc770'
+const VSL_MM = '6b1d4b2b173190be2cac8b7c' // VSL própria do MasterMove
+// Links entre as duas páginas levando as UTMs junto
+const comUtm = rota => rota + (typeof window !== 'undefined' ? window.location.search : '')
 
 const estadosNatal = [
   { n: 1, titulo: 'Corpo Racional', sub: 'Organiza sem sentir.', foto: estado1, itens: [['cerebro', 'Pensa demais e controla.'], ['lista', 'Foca em acertar e seguir regras.'], ['escudo', 'Tende à rigidez e à cobrança.']] },
@@ -141,12 +144,29 @@ function Progresso() {
 const Check = () => <span aria-hidden="true">✓</span>
 const Estrela = () => <span className="nm-divisor" aria-hidden="true">✦ ❄ ✦</span>
 
-function BotoesHero({ nota }) {
-  return <div className="nm-botoes">
-    <a className="bf-button nm-botao" href="#ofertas-online">Quero fazer parte do online →</a>
-    <a className="bf-button nm-botao nm-botao--ouro" href="#ofertas-presencial">Quero fazer parte do presencial — SP →</a>
+function BotoesHero({ nota, modo = 'online', destinoMM = '#ofertas-presencial' }) {
+  if (modo === 'mastermove') return <div className="nm-botoes">
+    <a className="bf-button nm-botao nm-botao--ouro" href={destinoMM}>Quero fazer parte da última turma →</a>
+    <a className="nm-link-troca" href={comUtm('/natal2')}>Não é de São Paulo? Conheça o Corpo Musical online →</a>
     <small>{nota}</small>
   </div>
+  return <div className="nm-botoes">
+    <a className="bf-button nm-botao" href="#ofertas-online">Quero fazer parte do online →</a>
+    <a className="bf-button nm-botao nm-botao--ouro" href={comUtm('/mastermove')}>Sou de São Paulo — quero o presencial →</a>
+    <small>{nota}</small>
+  </div>
+}
+
+function ChamadaSP() {
+  return <section className="nm-sp" aria-labelledby="nm-sp-title"><div className="nm-sp-card">
+    <Flocos quantidade={14} />
+    <div className="nm-sp-inner">
+      <span className="bf-ofertas-eyebrow">São Paulo · Última turma presencial</span>
+      <h2 id="nm-sp-title">Mora em São Paulo ou consegue <em>vir aos encontros?</em></h2>
+      <p>Em 2027 acontece o último ciclo presencial do MasterMove: 12 encontros com a Chris, uma vez por mês, aos domingos, com todo o online da Comunidade Corpo Musical incluso.</p>
+      <a className="bf-button nm-botao nm-botao--ouro" href={comUtm('/mastermove')}>Conhecer o Último MasterMove →</a>
+    </div>
+  </div></section>
 }
 
 function Entregaveis() {
@@ -229,17 +249,19 @@ function NaPratica() {
   </div></section>
 }
 
-function UltimoMasterMove() {
-  return <section className="nm-mm" aria-labelledby="nm-mm-title">
+function UltimoMasterMove({ semIntro = false }) {
+  return <section className="nm-mm" id="ultimo-mastermove" aria-labelledby="nm-mm-title">
     <Pisca quantidade={30} />
     <div className="nm-mm-inner">
+      {semIntro ? <h2 id="nm-mm-title" className="nm-mm-h2-menor">O online traz o conhecimento. <em>O MasterMove traz a aplicação presencial.</em></h2> : <>
       <span className="bf-ofertas-eyebrow">São Paulo · Última turma presencial</span>
       <h2 id="nm-mm-title">O Último <em>MasterMove.</em></h2>
       <p className="nm-mm-sub">12 encontros. Um ano de experiências. A última turma presencial.</p>
       <p>Em 2027, realizaremos o último ciclo presencial do MasterMove. Uma oportunidade de viver, ao longo de um ano inteiro, experiências de desenvolvimento musical, corporal e relacional com acompanhamento presencial da Chris.</p>
       <p><strong>Se você mora em São Paulo ou consegue vir aos encontros, esta é a última oportunidade de fazer parte dessa experiência.</strong></p>
+      </>}
       {MIDIAS.fotosMasterMove.length > 0 && <div className="nm-mm-fotos">{MIDIAS.fotosMasterMove.map(src => <img key={src} src={src} alt="Encontro presencial do MasterMove" loading="lazy" decoding="async" />)}</div>}
-      <h3>O online traz o conhecimento. <em>O MasterMove traz a aplicação presencial.</em></h3>
+      {!semIntro && <h3>O online traz o conhecimento. <em>O MasterMove traz a aplicação presencial.</em></h3>}
       <p>Uma vez por mês, você vive na prática tudo o que desenvolve na trilha: conteúdo, prática guiada e acompanhamento no corpo, ao vivo com a Chris e com os colegas.</p>
       <ul className="nm-mm-numeros">{numerosMM.map(([n, t, s]) => <li key={t}><b>{n}</b><strong>{t}</strong><small>{s}</small></li>)}</ul>
       <h3>Como será cada encontro?</h3>
@@ -267,18 +289,19 @@ function Lista({ itens, titulo }) {
   return <>{titulo && <p className="bf-oferta-lista-titulo">{titulo}</p>}<ul>{itens.map(item => <li key={item}><Check />{item}</li>)}</ul></>
 }
 
-function Ofertas({ escolher }) {
+function Ofertas({ escolher, modo = 'online' }) {
+  const mm = modo === 'mastermove'
   return <section className="bf-ofertas nm-ofertas" id="ofertas" aria-labelledby="nm-ofertas-title">
     <Flocos />
     <div className="bf-ofertas-head">
       <span className="bf-ofertas-eyebrow">Natal Musical</span>
       <h2 id="nm-ofertas-title">Neste Natal, presenteie-se com <em>a dança que você deseja viver.</em></h2>
       <p>Um novo ano está chegando. E com ele, a oportunidade de construir uma nova relação com a sua dança.</p>
-      <p>Durante o Natal Musical, quem ingressar no plano anual da Comunidade Corpo Musical receberá <strong>um mês adicional de acesso como presente de Natal</strong>. E para quem deseja viver essa experiência presencialmente, estão abertas as inscrições para a última turma do MasterMove em São Paulo.</p>
+      {mm ? <p>Para quem deseja viver essa experiência presencialmente, estão abertas as inscrições para <strong>a última turma do MasterMove em São Paulo</strong>.</p> : <p>Durante o Natal Musical, quem ingressar no plano anual da Comunidade Corpo Musical receberá <strong>um mês adicional de acesso como presente de Natal</strong>.</p>}
     </div>
+    {!mm && <>
 
     <div className="nm-modalidade" id="ofertas-online">
-      <span>Modalidade 01</span>
       <h3>Comunidade Corpo Musical <em>Online</em></h3>
       <p>Desenvolva sua dança de onde estiver, com uma jornada estruturada, acompanhamento e liberdade para aprender no seu ritmo.</p>
     </div>
@@ -305,9 +328,11 @@ function Ofertas({ escolher }) {
         <p className="bf-oferta-nota">Acesso online · Aprenda de onde estiver.</p>
       </article>}
     </div>)}</div>
-
+    <p className="nm-ofertas-troca">É de São Paulo e quer viver os encontros presenciais com a Chris? <a href={comUtm('/mastermove')}>Conheça o Último MasterMove →</a></p>
+    </>}
+    {mm && <>
     <div className="nm-modalidade" id="ofertas-presencial">
-      <span>Modalidade 02 · Última turma · São Paulo · 2027</span>
+      <span>Última turma · São Paulo · 2027</span>
       <h3>O Último MasterMove <em>Presencial</em></h3>
       <p>Viva um ano inteiro de experiências presenciais com a Chris e tenha todo o acompanhamento online da Comunidade Corpo Musical incluso.</p>
     </div>
@@ -338,44 +363,57 @@ function Ofertas({ escolher }) {
         <p className="bf-oferta-nota">Inscrição para 2 pessoas · Encontros em São Paulo · Domingos, das 9h às 12h.</p>
       </article></div>
     </div>
+    <p className="nm-ofertas-troca">Não consegue vir aos encontros em São Paulo? <a href={comUtm('/natal2')}>Conheça o Corpo Musical online →</a></p>
     <p className="bf-ofertas-rodape">O MasterMove é o encontro presencial mensal do Corpo Musical, realizado em São Paulo. Em 2027, acontecerá o último ciclo presencial, com 12 encontros ao longo do ano. Todos os participantes terão também acesso à experiência online da Comunidade Corpo Musical.</p>
+    </>}
   </section>
 }
 
-function Faq() {
+const SO_PRESENCIAL = ['Onde acontecem os encontros presenciais do MasterMove?', 'Quantos encontros presenciais estão inclusos no MasterMove?', 'Por que este é o Último MasterMove?']
+function Faq({ modo = 'online' }) {
+  const lista = modo === 'mastermove' ? perguntas : perguntas.filter(([q]) => !SO_PRESENCIAL.includes(q))
   return <section className="bf-faq" aria-labelledby="nm-faq-title"><div className="bf-faq-inner"><span className="bf-eyebrow">Perguntas frequentes</span><h2 id="nm-faq-title">Ficou com <em>alguma dúvida?</em></h2>
-    <div className="bf-faq-lista">{perguntas.map(([pergunta, resposta], i) => <details key={pergunta}><summary><span>{String(i + 1).padStart(2, '0')}</span>{pergunta}</summary><div><p>{resposta}</p></div></details>)}</div>
+    <div className="bf-faq-lista">{lista.map(([pergunta, resposta], i) => <details key={pergunta}><summary><span>{String(i + 1).padStart(2, '0')}</span>{pergunta}</summary><div><p>{resposta}</p></div></details>)}</div>
   </div></section>
 }
 
-export default function NatalMusicalLP() {
+export default function NatalMusicalLP({ modo = 'online' } = {}) {
+  const mm = modo === 'mastermove'
+  const vsl = mm ? VSL_MM : VSL
   const [escolha, setEscolha] = useState(null)
   useEffect(() => {
     const old = document.title
-    document.title = 'Natal Musical | Chris Busato'
-    for (const playerId of [VSL, ...videosDepoimento.map(video => video.id)]) {
+    document.title = mm ? 'O Último MasterMove · Natal Musical | Chris Busato' : 'Natal Musical | Chris Busato'
+    for (const playerId of [vsl, ...videosDepoimento.map(video => video.id)]) {
       const src = vturbScript(playerId)
       if (!document.querySelector(`script[src="${src}"]`)) { const script = document.createElement('script'); script.src = src; script.async = true; document.head.appendChild(script) }
     }
     return () => { document.title = old }
-  }, [])
+  }, [mm])
   const escolher = plano => setEscolha({ plano, aluno: false })
 
-  return <main className="bf-page nm-page">
+  return <main className={`bf-page nm-page${mm ? ' nm-page--mm' : ''}`}>
     <Progresso />
     <section className="nm-hero" id="inicio">
       <Pisca quantidade={30} className="nt-pisca--topo" />
       <Flocos />
       <div className="nm-hero-inner">
         <LogoNatal />
+        {mm ? <>
+        <h1>O Último <em>MasterMove.</em> <span className="nm-hero-parenteses">12 encontros. Um ano de experiências. A última turma presencial.</span></h1>
+        <p>Em 2027, realizaremos o último ciclo presencial do MasterMove. Uma oportunidade de viver, ao longo de um ano inteiro, experiências de desenvolvimento musical, corporal e relacional com acompanhamento presencial da Chris.</p>
+        <p className="nm-hero-forte">Se você mora em São Paulo ou consegue vir aos encontros, esta é a última oportunidade de fazer parte dessa experiência.</p>
+        </> : <>
         <h1>Faça de 2027 o ano em que você realmente vai conseguir <em>Brincar na Música</em> <span className="nm-hero-parenteses">(sem precisar copiar passos)</span></h1>
         <p>Aprenda a improvisar, brincar com a música, criar seus próprios movimentos e desenvolver uma dança mais livre, expressiva e musical, sem depender de aprender cada vez mais passos.</p>
         <p className="nm-hero-forte">Viva essa transformação de onde estiver ou faça parte da última turma presencial do MasterMove, em São Paulo.</p>
-        <div className="bf-vsl nm-vsl"><vturb-smartplayer id={`vid-${VSL}`} style={{ display: 'block', margin: '0 auto', width: '100%', maxWidth: '400px' }}><div className="vturb-player-placeholder" style={{ position: 'relative', width: '100%', padding: '177.77777777777777% 0 0', zIndex: 0, backgroundColor: 'black' }}></div></vturb-smartplayer></div>
-        <BotoesHero nota="Condições especiais de Natal e última oportunidade de ingressar no MasterMove presencial." />
+        </>}
+        <div className="bf-vsl nm-vsl"><vturb-smartplayer key={vsl} id={`vid-${vsl}`} style={{ display: 'block', margin: '0 auto', width: '100%', maxWidth: '400px' }}><div className="vturb-player-placeholder" style={{ position: 'relative', width: '100%', padding: '177.77777777777777% 0 0', zIndex: 0, backgroundColor: 'black' }}></div></vturb-smartplayer></div>
+        {mm ? <BotoesHero modo="mastermove" destinoMM="#ultimo-mastermove" nota="Encontros presenciais em São Paulo, aos domingos, das 9h às 12h · Todo o online incluso." /> : <BotoesHero nota="Condições especiais de Natal: 1 mês de presente no plano anual online." />}
       </div>
     </section>
     <Guirlanda className="nm-guirlanda--hero" />
+    {mm && <UltimoMasterMove semIntro />}
 
     <section className="bf-story bf-story-intro"><div className="bf-story-inner"><span className="bf-eyebrow">Corpo Musical</span><h2>A dança é muito mais do que aprender passos.<br /><em className="bf-em-forte">Ela é sobre sentir e saber expressar.</em></h2><div className="bf-story-copy"><h3 className="bf-story-lead">Uma nova relação com a dança começa pela música e pela compreensão da sua estrutura.</h3><p><strong>Você não precisa acumular mais passos e sequências para conseguir improvisar, brincar com a música e desenvolver uma dança mais fluida.</strong></p><p>No Corpo Musical, você aprende a compreender a música e a desenvolver recursos próprios para construir uma dança mais livre, expressiva e musical.</p><p className="bf-story-emphasis"><strong>Um caminho que parte da música, e não dos passos.</strong></p></div></div></section>
     <EstadosCorpo estados={estadosNatal} />
@@ -398,13 +436,12 @@ export default function NatalMusicalLP() {
     <Entregaveis />
     <CursoBrincando />
     <AulaNatal />
-    <NaPratica />
+    {!mm && <NaPratica />}
     <Depoimentos eyebrow="Experiências reais" />
-    <UltimoMasterMove />
-    <Comparativo />
+    {mm ? <Comparativo /> : <ChamadaSP />}
     <Guirlanda className="nm-guirlanda--ofertas" />
-    <Ofertas escolher={escolher} />
-    <Faq />
+    <Ofertas escolher={escolher} modo={modo} />
+    <Faq modo={modo} />
     <section className="nm-final">
       <div className="nm-final-card">
       <Flocos quantidade={22} />
@@ -416,7 +453,7 @@ export default function NatalMusicalLP() {
         <p>Você não precisa esperar saber mais passos para começar a viver essa transformação.</p>
         <p className="nm-final-forte">Neste Natal, presenteie-se com a oportunidade de viver a dança que você sempre quis viver.</p>
         <Estrela />
-        <BotoesHero nota="Um mês de presente no plano anual online e última oportunidade de ingressar no MasterMove presencial." />
+        {mm ? <BotoesHero modo="mastermove" nota="Última turma presencial em São Paulo · Todo o online incluso." /> : <BotoesHero nota="Um mês de presente no plano anual online · Aprenda de onde estiver." />}
       </div>
       </div>
     </section>

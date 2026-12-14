@@ -260,3 +260,20 @@
 @media(prefers-reduced-motion:reduce){.nm-flocos{display:none}.nm-logo-bola{animation:none}}
 .nm-final-card .nm-flocos span{opacity:.28!important}
 @media(max-width:560px){.nm-hero .nm-flocos span{opacity:.4!important}}
+
+/* ===== Online (/natal2) x MasterMove (/mastermove) ===== */
+.nm-link-troca{font-size:14px;font-weight:600;color:var(--nm-ouro2)!important;text-decoration:underline;text-underline-offset:4px}
+.nm-final .nm-link-troca{color:var(--nm-ouro2)!important}
+.nm-ofertas-troca{max-width:720px;margin:44px auto 0!important;text-align:center;font-size:15px;line-height:1.6;color:#e9dcc8}
+.nm-ofertas-troca a{color:var(--nm-ouro2);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.nm-sp{padding:80px 24px;background:var(--nm-creme)}
+.nm-sp-card{position:relative;overflow:hidden;max-width:900px;margin:auto;padding:56px 28px;border-radius:28px;text-align:center;color:#fff8ec;background:radial-gradient(80% 60% at 50% 0%,#a8323f,transparent 70%),linear-gradient(170deg,var(--nm-vinho),var(--nm-vinho3));border:2px solid var(--nm-ouro);box-shadow:0 0 0 8px #c9a46a1f,0 26px 60px #3b241840}
+.nm-sp-inner{position:relative;z-index:2}
+.nm-sp .bf-ofertas-eyebrow{color:var(--nm-ouro2)}
+.nm-sp h2{margin-top:12px!important;font-size:clamp(28px,3.6vw,42px);color:#fff8ec}
+.nm-sp h2 em{color:var(--nm-ouro2)}
+.nm-sp p{max-width:620px;margin:14px auto 26px!important;font-size:16px;line-height:1.7;color:#f1e2cc}
+.nm-sp .bf-button{display:inline-block}
+.nm-mm-h2-menor{font-size:clamp(28px,3.8vw,44px)!important}
+.nm-page--mm .nm-hero h1 em{font-size:1.1em}
+@media(max-width:560px){.nm-sp{padding:56px 14px}.nm-sp-card{padding:44px 18px;border-radius:22px}}
