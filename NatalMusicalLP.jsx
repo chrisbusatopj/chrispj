@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
+import guirlanda from './images/guirlanda-natal.webp'
 import encontrosAoVivo from './images/encontros-ao-vivo.webp'
 import mastermoveNotebook from './images/mastermove-notebook.webp'
 import bandaBaseMusical from './images/banda-base-musical.webp'
@@ -10,7 +11,7 @@ import {
   TrilhaFases, Depoimentos, Secao5, EstadosCorpo, ParaQuem, FasesMini, AulasTematicas, GrupoWhatsAppMini,
   Compra, videosDepoimento, vturbScript,
 } from './BlackMusicalOfertaLP.jsx'
-import { Pisca, Neve } from './NatalLP.jsx'
+import { Pisca } from './NatalLP.jsx'
 import './black-musical-oferta.css'
 import './natal-musical.css'
 
@@ -112,6 +113,31 @@ const rotulosCompra = {
   mastermove_casal: 'MasterMove casal · Última turma',
 }
 
+// Flocos de neve (❄) caindo, no lugar dos pontinhos
+function Flocos({ quantidade = 26 }) {
+  const flocos = useMemo(() => Array.from({ length: quantidade }, (_, i) => ({
+    left: `${(i * 37 + 7) % 100}%`, tam: 10 + (i % 5) * 4, dur: `${10 + (i % 6) * 2.5}s`,
+    atraso: `-${(i * 2.3) % 16}s`, op: 0.35 + (i % 4) * 0.15, glifo: ['❄', '❅', '❆', '✻'][i % 4], gira: i % 2 ? 1 : -1,
+  })), [quantidade])
+  return <div className="nm-flocos" aria-hidden="true">{flocos.map((f, i) => <span key={i} style={{ left: f.left, fontSize: f.tam, animationDuration: f.dur, animationDelay: f.atraso, opacity: f.op, '--gira': f.gira }}>{f.glifo}</span>)}</div>
+}
+
+// Guirlanda de pinheiro com bolas (desenho próprio: images/guirlanda-natal.webp)
+const Guirlanda = ({ className = '' }) => <div className={`nm-guirlanda ${className}`} style={{ backgroundImage: `url(${guirlanda})` }} aria-hidden="true" />
+
+// Logo "Natal Musical" com a bola de Natal pendurada
+const LogoNatal = ({ className = '' }) => <div className={`nm-logo ${className}`} aria-label="Natal Musical"><span className="nm-logo-bola" aria-hidden="true" /><strong>Natal</strong><em>Musical</em></div>
+
+// Barra de progresso de leitura no topo
+function Progresso() {
+  const [p, setP] = useState(0)
+  useEffect(() => {
+    const on = () => { const h = document.documentElement.scrollHeight - innerHeight; setP(h > 0 ? scrollY / h : 0) }
+    on(); addEventListener('scroll', on, { passive: true }); return () => removeEventListener('scroll', on)
+  }, [])
+  return <div className="nm-progresso" aria-hidden="true"><span style={{ transform: `scaleX(${p})` }} /></div>
+}
+
 const Check = () => <span aria-hidden="true">✓</span>
 const Estrela = () => <span className="nm-divisor" aria-hidden="true">✦ ❄ ✦</span>
 
@@ -125,10 +151,11 @@ function BotoesHero({ nota }) {
 
 function Entregaveis() {
   return <section className="bf-comunidade nm-entregaveis" aria-labelledby="nm-entregaveis-title"><div className="bf-comunidade-inner">
-    <span className="bf-ofertas-eyebrow">A experiência Corpo Musical</span>
+    <span className="nm-selo-chegou"><span aria-hidden="true">🎁</span> O Natal Musical chegou!</span>
     <h2 id="nm-entregaveis-title">Muito mais do que <em>um curso de dança.</em></h2>
     <div className="nm-entregaveis-intro"><p><strong>Uma jornada de desenvolvimento que combina conhecimento, prática, acompanhamento e troca de experiências.</strong></p><p>Você terá acesso a diferentes recursos para compreender, experimentar e integrar tudo o que aprende à sua maneira de dançar.</p></div>
-    <div className="bf-comunidade-grid">{entregaveis.map(card => <article key={card.titulo} className="bf-comunidade-card">
+    <div className="bf-comunidade-grid">{entregaveis.map(card => <article key={card.titulo} className="bf-comunidade-card nm-presente">
+      <span className="nm-presente-n" aria-hidden="true">{card.n}</span>
       <div className={`bf-comunidade-visual${card.foto ? ' bf-comunidade-visual--contida' : ''}`}>{card.foto && <img src={card.foto} alt="" loading="lazy" decoding="async" />}{card.visual === 'fases' && <FasesMini />}{card.visual === 'temas' && <AulasTematicas />}{card.visual === 'whatsapp' && <GrupoWhatsAppMini />}</div>
       <div className="bf-comunidade-corpo"><small>{card.n} · {card.rotulo}</small><h3>{card.titulo}</h3><p>{card.texto}</p><ul>{card.itens.map(item => <li key={item}><Check />{item}</li>)}</ul></div>
     </article>)}</div>
@@ -168,7 +195,7 @@ function CursoBrincando() {
 
 function AulaNatal() {
   return <section className="nm-aula" aria-labelledby="nm-aula-title">
-    <Neve />
+    <Flocos />
     <div className="nm-aula-inner">
       <span className="bf-ofertas-eyebrow">Encontro especial · Incluso</span>
       <div className="nm-aula-grid">
@@ -242,7 +269,7 @@ function Lista({ itens, titulo }) {
 
 function Ofertas({ escolher }) {
   return <section className="bf-ofertas nm-ofertas" id="ofertas" aria-labelledby="nm-ofertas-title">
-    <Neve />
+    <Flocos />
     <div className="bf-ofertas-head">
       <span className="bf-ofertas-eyebrow">Natal Musical</span>
       <h2 id="nm-ofertas-title">Neste Natal, presenteie-se com <em>a dança que você deseja viver.</em></h2>
@@ -335,11 +362,12 @@ export default function NatalMusicalLP() {
   const escolher = plano => setEscolha({ plano, aluno: false })
 
   return <main className="bf-page nm-page">
+    <Progresso />
     <section className="nm-hero" id="inicio">
       <Pisca quantidade={30} className="nt-pisca--topo" />
-      <Neve />
+      <Flocos />
       <div className="nm-hero-inner">
-        <span className="bf-eyebrow">✦ Natal Musical ✦</span>
+        <LogoNatal />
         <h1>Faça de 2027 o ano em que você realmente vai conseguir <em>Brincar na Música</em> <span className="nm-hero-parenteses">(sem precisar copiar passos)</span></h1>
         <p>Aprenda a improvisar, brincar com a música, criar seus próprios movimentos e desenvolver uma dança mais livre, expressiva e musical, sem depender de aprender cada vez mais passos.</p>
         <p className="nm-hero-forte">Viva essa transformação de onde estiver ou faça parte da última turma presencial do MasterMove, em São Paulo.</p>
@@ -347,6 +375,7 @@ export default function NatalMusicalLP() {
         <BotoesHero nota="Condições especiais de Natal e última oportunidade de ingressar no MasterMove presencial." />
       </div>
     </section>
+    <Guirlanda className="nm-guirlanda--hero" />
 
     <section className="bf-story bf-story-intro"><div className="bf-story-inner"><span className="bf-eyebrow">Corpo Musical</span><h2>A dança é muito mais do que aprender passos.<br /><em className="bf-em-forte">Ela é sobre sentir e saber expressar.</em></h2><div className="bf-story-copy"><h3 className="bf-story-lead">Uma nova relação com a dança começa pela música e pela compreensão da sua estrutura.</h3><p><strong>Você não precisa acumular mais passos e sequências para conseguir improvisar, brincar com a música e desenvolver uma dança mais fluida.</strong></p><p>No Corpo Musical, você aprende a compreender a música e a desenvolver recursos próprios para construir uma dança mais livre, expressiva e musical.</p><p className="bf-story-emphasis"><strong>Um caminho que parte da música, e não dos passos.</strong></p></div></div></section>
     <EstadosCorpo estados={estadosNatal} />
@@ -373,13 +402,14 @@ export default function NatalMusicalLP() {
     <Depoimentos eyebrow="Experiências reais" />
     <UltimoMasterMove />
     <Comparativo />
+    <Guirlanda className="nm-guirlanda--ofertas" />
     <Ofertas escolher={escolher} />
     <Faq />
     <section className="nm-final">
-      <Pisca quantidade={30} />
-      <Neve />
+      <div className="nm-final-card">
+      <Flocos quantidade={22} />
       <div className="nm-final-inner">
-        <span className="bf-eyebrow">Natal Musical · Corpo Musical</span>
+        <LogoNatal className="nm-logo--pequeno" />
         <h2>Como você quer estar dançando <em>no final de 2027?</em></h2>
         <p>Mais um ano acumulando passos ou descobrindo novas possibilidades com tudo aquilo que você já sabe?</p>
         <p>Você pode construir uma dança mais verdadeira, fluida e musical. Uma dança em que você se sente mais seguro para improvisar, criar, experimentar, brincar com a música e compartilhar suas próprias possibilidades com o outro.</p>
@@ -388,7 +418,9 @@ export default function NatalMusicalLP() {
         <Estrela />
         <BotoesHero nota="Um mês de presente no plano anual online e última oportunidade de ingressar no MasterMove presencial." />
       </div>
+      </div>
     </section>
+    <Guirlanda className="nm-guirlanda--rodape" />
     <footer className="bf-footer">Comunidade Corpo Musical · Chris Busato</footer>
     {escolha && <Compra escolha={escolha} onClose={() => setEscolha(null)} campanha="Natal Musical" rotulos={rotulosCompra} />}
   </main>

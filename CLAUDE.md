@@ -39,7 +39,7 @@
   | `/corpomusical` | Tela de escolha entre online e MasterMove (`PropostaLP escolherModalidade`). Quem escolhe o MasterMove vai para `/mastermove`. `/corpomusical#presencial` continua abrindo a página do MasterMove. |
   | `/corpomusical1`, `/corpomusical2` e `/corpomusical3` | Variações da proposta |
 | `/natal` | Página dos **anúncios**: grupo de WhatsApp do Natal Musical (`BlackMusicalLP natal`), com pisca-pisca e neve. A mesma página, sem o visual de Natal, abre em `/black`. |
-| `/natal2` | **Página de vendas do Natal Musical** (`NatalMusicalLP.jsx` + `natal-musical.css`, copy do PDF LANDING_PAGE_NATAL de 11/12/2026). Usa os checkouts da Black (`server/blackmusical.js`, mesmos preços). Capa do curso Brincando na Música, capa da aula de Natal e fotos do MasterMove presencial: preencher o objeto `MIDIAS` no topo do arquivo. |
+| `/natal2` | **Página de vendas do Natal Musical** (`NatalMusicalLP.jsx` + `natal-musical.css`, copy do PDF LANDING_PAGE_NATAL de 11/12/2026). Usa os checkouts da Black (`server/blackmusical.js`, mesmos preços). Capa do curso Brincando na Música, capa da aula de Natal e fotos do MasterMove presencial: preencher o objeto `MIDIAS` no topo do arquivo. Elementos natalinos (14/12/2026, inspirados na página "Natal Magnético"): guirlanda própria `images/guirlanda-natal.webp` (desenhada por código, não copiada), flocos ❄ caindo, logo "Natal Musical" com bola pendurada, selo "🎁 O Natal Musical chegou!", entregáveis numerados como presentes, barra de progresso e chamada final em card escuro. |
 
 - **Arquivos que NÃO vão para o GitHub** (pelo `.gitignore`):
   - `.env.local`: credenciais locais. **Não abrir, não commitar, não colar em chat.** Copiar à mão para o notebook.

@@ -217,3 +217,46 @@
 .nm-page{--ouro:#c9a46a;--vinho2:#5a1420}
 .nm-page .bf-oferta:not(.bf-oferta--anual):not(.nm-oferta-presente) .bf-oferta-x{color:#6e5a48}
 .nm-oferta-presente .nt-laco--grande::before,.nm-oferta-presente .nt-laco--grande::after{border-color:#e8cc9c;background:#c9a46a55}
+
+/* ===== Elementos natalinos v2 (dez/2026): guirlanda, flocos, logo, selo, presentes, progresso ===== */
+.nm-progresso{position:fixed;top:0;left:0;right:0;height:4px;z-index:60;pointer-events:none;background:#00000010}
+.nm-progresso span{display:block;height:100%;transform-origin:0 50%;background:linear-gradient(90deg,#7a1f2b,#b23a48 45%,#e8cc9c);box-shadow:0 0 12px #e8cc9c88}
+
+.nm-flocos{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.nm-flocos span{position:absolute;top:-30px;color:#fff;line-height:1;text-shadow:0 0 8px #ffffff88;animation:nm-floco linear infinite}
+@keyframes nm-floco{0%{transform:translate3d(0,-30px,0) rotate(0)}50%{transform:translate3d(18px,50vh,0) rotate(calc(180deg * var(--gira)))}100%{transform:translate3d(-12px,110vh,0) rotate(calc(360deg * var(--gira)))}}
+.nm-hero .nm-flocos,.nm-aula .nm-flocos,.nm-ofertas .nm-flocos{z-index:1}
+
+.nm-guirlanda{position:relative;z-index:6;height:110px;margin:-55px 0;background-repeat:repeat-x;background-position:center;background-size:auto 100%;pointer-events:none;filter:drop-shadow(0 10px 14px #0000004d)}
+.nm-guirlanda--rodape{margin:-50px 0 -55px}
+@media(max-width:560px){.nm-guirlanda{height:76px;margin:-38px 0}.nm-guirlanda--rodape{margin:-34px 0 -38px}}
+
+.nm-logo{position:relative;display:inline-flex;flex-direction:column;align-items:center;line-height:.86;margin-bottom:6px}
+.nm-logo strong{font:700 clamp(44px,6vw,66px) 'Playfair Display',Georgia,serif;letter-spacing:-.02em;color:#fff8ec;text-transform:uppercase}
+.nm-logo em{font:italic 500 clamp(30px,4vw,44px) 'Playfair Display',Georgia,serif;color:var(--nm-ouro2)!important;margin-top:2px}
+.nm-logo-bola{position:absolute;top:-6px;right:-30px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6e4bf,#c9a466 55%,#8c6a33);box-shadow:0 0 18px #f4c45e88;animation:nm-balanca 3.2s ease-in-out infinite;transform-origin:50% -26px}
+.nm-logo-bola:before{content:'';position:absolute;left:50%;top:-26px;width:1px;height:22px;background:#e8cc9c}
+.nm-logo-bola:after{content:'';position:absolute;left:50%;top:-5px;width:9px;height:6px;margin-left:-4.5px;border-radius:2px;background:#8c6a33}
+@keyframes nm-balanca{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.nm-logo--pequeno strong{font-size:clamp(36px,4.6vw,50px)}
+.nm-logo--pequeno em{font-size:clamp(24px,3vw,34px)}
+
+.nm-selo-chegou{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:linear-gradient(180deg,#b23a48,#7a1f2b);color:#fff3e3;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 0 0 4px #b23a4826,0 10px 30px #b23a4866,0 0 30px #e8cc9c33}
+.nm-entregaveis h2{margin-top:18px!important}
+
+.nm-presente{position:relative}
+.nm-presente-n{position:absolute;top:14px;left:14px;z-index:3;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--nm-verde2);border:2px solid var(--nm-ouro);color:#fff8ec;font:700 17px 'Playfair Display',Georgia,serif;box-shadow:0 8px 18px #0006}
+.nm-presente-n:before,.nm-presente-n:after{content:'';position:absolute;top:-9px;width:12px;height:10px;border:2px solid #b23a48;border-radius:60% 60% 10% 60%;background:#7a1f2b}
+.nm-presente-n:before{left:9px;transform:rotate(-20deg)}
+.nm-presente-n:after{right:9px;transform:scaleX(-1) rotate(-20deg)}
+
+/* Final: card escuro com neve, encostado na guirlanda */
+.nm-final{padding:90px 24px 90px!important;background:var(--nm-creme)!important}
+.nm-final>.nt-pisca{display:none}
+.nm-final-card{position:relative;overflow:hidden;max-width:1080px;margin:auto;padding:70px 28px 64px;border-radius:32px;background:radial-gradient(80% 60% at 50% 0%,#36573f,transparent 70%),radial-gradient(60% 50% at 50% 100%,#7a1f2b55,transparent 70%),var(--nm-verde2);border:2px solid #c9a46a66;box-shadow:0 0 0 8px #c9a46a14,0 30px 70px #2a1d1440}
+.nm-final .nm-final-inner{z-index:2}
+.nm-page .bf-footer{padding-top:70px}
+@media(max-width:560px){.nm-final{padding:60px 14px 70px!important}.nm-final-card{padding:54px 18px 48px;border-radius:24px}.nm-logo-bola{right:-24px;width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){.nm-flocos{display:none}.nm-logo-bola{animation:none}}
+.nm-final-card .nm-flocos span{opacity:.28!important}
+@media(max-width:560px){.nm-hero .nm-flocos span{opacity:.4!important}}
