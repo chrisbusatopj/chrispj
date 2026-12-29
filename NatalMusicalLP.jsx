@@ -412,7 +412,7 @@ export default function NatalMusicalLP({ modo = 'online' } = {}) {
         <p className="nm-hero-forte">Viva essa transformação de onde estiver ou faça parte da última turma presencial do MasterMove, em São Paulo.</p>
         </>}
         <div className="bf-vsl nm-vsl"><vturb-smartplayer key={vsl} id={`vid-${vsl}`} style={{ display: 'block', margin: '0 auto', width: '100%', maxWidth: '400px' }}><div className="vturb-player-placeholder" style={{ position: 'relative', width: '100%', padding: '177.77777777777777% 0 0', zIndex: 0, backgroundColor: 'black' }}></div></vturb-smartplayer></div>
-        {mm ? <BotoesHero modo="mastermove" destinoMM="#ultimo-mastermove" nota="Encontros presenciais em São Paulo · Domingos, das 9h às 12h." /> : <BotoesHero nota="Condições especiais de Natal e última oportunidade de ingressar no MasterMove presencial." />}
+        {mm ? <BotoesHero modo="mastermove" destinoMM="#ofertas-presencial" nota="Encontros presenciais em São Paulo · Domingos, das 9h às 12h." /> : <BotoesHero nota="Condições especiais de Natal e última oportunidade de ingressar no MasterMove presencial." />}
       </div>
     </section>
     <Guirlanda className="nm-guirlanda--hero" />
