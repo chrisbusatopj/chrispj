@@ -40,8 +40,8 @@
   | `/corpomusical` | Tela de escolha entre online e MasterMove (`PropostaLP escolherModalidade`). Quem escolhe o MasterMove vai para `/mastermove`. `/corpomusical#presencial` continua abrindo a página do MasterMove. |
   | `/corpomusical1`, `/corpomusical2` e `/corpomusical3` | Variações da proposta |
 | `/natal` | Página dos **anúncios**: grupo de WhatsApp do Natal Musical (`BlackMusicalLP natal`), com pisca-pisca e neve. A mesma página, sem o visual de Natal, abre em `/black`. |
-| `/natal2` | **Página do grupo do Natal Musical com a copy nova** (`NatalGrupoLP.jsx` + `natal-grupo.css`, desde 27/12/2026). Copy: Google Doc "Natal Musical" (`10nJ0Ytgr54gcrX7l8jDEvwxB8VIMW2bBeITt1pktTWI`), aba "LP Natal Musical — Versão Final", com as correções da Chris (foto menor no topo). Seis sessões: topo com promessa, Base Musical, estados do corpo, Mapa da Dança, comunidade e convite final. Os botões levam ao grupo do WhatsApp (`BLACK_MUSICAL_GROUP`) e disparam o Pixel `Lead`. |
-| `/natal-oferta` | Página de vendas do Natal Musical, só o online (`NatalMusicalLP.jsx`; ficava no `/natal2` até 27/12). Copy do PDF LANDING_PAGE_NATAL. O botão "Quero fazer parte do presencial — SP" leva ao `/mastermove`, e o `/mastermove` aponta para cá no "Quero fazer parte do online". |
+| `/natal2` (e `/natal-oferta`) | **Página de vendas do Natal Musical, só o online** (`NatalMusicalLP.jsx`; voltou para o `/natal2` em 28/12/2026). Copy do PDF LANDING_PAGE_NATAL. "Quero fazer parte do online" leva às ofertas Semestral e Anual; cada botão abre a janela de nome e WhatsApp, salva o lead e segue para o checkout da Cakto (os da Black, mesmo preço). "Quero fazer parte do presencial — SP" leva ao `/mastermove`, que aponta de volta para o `/natal2`. |
+| `/natal3` | Página do grupo do WhatsApp com a copy "Versão Final" da Chris (`NatalGrupoLP.jsx` + `natal-grupo.css`, feita em 27/12/2026; ficou no `/natal2` por um dia). Google Doc "Natal Musical" `10nJ0Ytgr54gcrX7l8jDEvwxB8VIMW2bBeITt1pktTWI`. |
 
 - **Arquivos que NÃO vão para o GitHub** (pelo `.gitignore`):
   - `.env.local`: credenciais locais. **Não abrir, não commitar, não colar em chat.** Copiar à mão para o notebook.

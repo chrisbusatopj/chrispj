@@ -147,7 +147,7 @@ const Estrela = () => <span className="nm-divisor" aria-hidden="true">✦ ❄ �
 function BotoesHero({ nota, modo = 'online', destinoMM = '#ofertas-presencial' }) {
   if (modo === 'mastermove') return <div className="nm-botoes">
     <a className="bf-button nm-botao nm-botao--ouro" href={destinoMM}>Quero fazer parte da última turma →</a>
-    <a className="nm-link-troca" href={comUtm('/natal-oferta')}>Quero fazer parte do online →</a>
+    <a className="nm-link-troca" href={comUtm('/natal2')}>Quero fazer parte do online →</a>
     <small>{nota}</small>
   </div>
   return <div className="nm-botoes">
@@ -366,7 +366,7 @@ function Ofertas({ escolher, modo = 'online' }) {
         <p className="bf-oferta-nota">Inscrição para 2 pessoas · Encontros em São Paulo · Domingos, das 9h às 12h.</p>
       </article></div>
     </div>
-    <p className="nm-ofertas-troca">Desenvolva sua dança de onde estiver, com uma jornada estruturada, acompanhamento e liberdade para aprender no seu ritmo. <a href={comUtm('/natal-oferta')}>Quero fazer parte do online →</a></p>
+    <p className="nm-ofertas-troca">Desenvolva sua dança de onde estiver, com uma jornada estruturada, acompanhamento e liberdade para aprender no seu ritmo. <a href={comUtm('/natal2')}>Quero fazer parte do online →</a></p>
     <p className="bf-ofertas-rodape">O MasterMove é o encontro presencial mensal do Corpo Musical, realizado em São Paulo. Em 2027, acontecerá o último ciclo presencial, com 12 encontros ao longo do ano. Todos os participantes terão também acesso à experiência online da Comunidade Corpo Musical.</p>
     </>}
   </section>
