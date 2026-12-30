@@ -34,7 +34,7 @@
   | `/admin` | Painel de alunos e pagamentos (`?secret=`) |
   | `/up` | Caixa Secreta |
   | `/blackmusical` e `/black2` | Página de **oferta** da Black, online (`BlackMusicalOfertaLP.jsx`) |
-  | `/mastermove` | **O Último MasterMove — versão Natal** (`NatalMusicalLP` com `modo="mastermove"`, desde 14/12/2026): mesma decoração e copy do `/natal2`, VSL própria do MasterMove, só as ofertas presenciais (Individual e Casal) e comparativo online × presencial. Link "Não é de São Paulo?" leva ao `/natal2`. |
+  | `/mastermove` | **O Último MasterMove — versão Natal** (`NatalMusicalLP` com `modo="mastermove"`, desde 14/12/2026): mesma decoração e copy do `/natal2`, VSL própria do MasterMove, só as ofertas presenciais (Individual e Casal) e comparativo online × presencial. Link "Quero fazer parte do online" leva ao `/natal2`. O botão do topo desce direto para as ofertas (`#ofertas-presencial`). Card "Onde acontecem os encontros" (objeto `LOCAL_MM` no `NatalMusicalLP.jsx`): Território da Dança, Av. Vereador José Diniz, 285 – Santo Amaro, São Paulo – SP, domingos das 9h às 12h, próxima data 17 de janeiro, com link para o Google Maps. Aparece no topo, na seção do MasterMove e acima dos cards de oferta. |
   | `/mastermove-black` | Página antiga da Black do MasterMove (`BlackMusicalOfertaLP modo="mastermove"`, com "15 meses"), guardada só como referência. |
   | `/black` e `/blackmusical-espera` | Página do **grupo de WhatsApp** da Black, com contagem regressiva (`BlackMusicalLP.jsx`) |
   | `/corpomusical` | Tela de escolha entre online e MasterMove (`PropostaLP escolherModalidade`). Quem escolhe o MasterMove vai para `/mastermove`. `/corpomusical#presencial` continua abrindo a página do MasterMove. |

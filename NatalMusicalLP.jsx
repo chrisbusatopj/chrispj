@@ -250,6 +250,27 @@ function NaPratica() {
   </div></section>
 }
 
+// Local e data dos encontros presenciais do MasterMove (passado pelo Rafael em 30/12/2026)
+const LOCAL_MM = {
+  dia: 'Domingo', horario: 'Das 9h às 12h', lugar: 'Território da Dança',
+  endereco: 'Av. Vereador José Diniz, 285 – Santo Amaro, São Paulo – SP', proxima: '17 de janeiro',
+  mapa: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Território da Dança, Av. Vereador José Diniz, 285, Santo Amaro, São Paulo - SP'),
+}
+
+function LocalMM({ escuro = false }) {
+  return <div className={`nm-local${escuro ? ' nm-local--escuro' : ''}`}>
+    <p className="nm-local-proxima"><span aria-hidden="true">🎄</span> Próxima data: <strong>{LOCAL_MM.proxima}</strong></p>
+    <ul>
+      <li><span aria-hidden="true">📆</span><strong>{LOCAL_MM.dia}</strong></li>
+      <li><span aria-hidden="true">⏰</span><strong>{LOCAL_MM.horario}</strong></li>
+    </ul>
+    <a className="nm-local-endereco" href={LOCAL_MM.mapa} target="_blank" rel="noopener noreferrer">
+      <span aria-hidden="true">📍</span>
+      <span><strong>{LOCAL_MM.lugar}</strong>{LOCAL_MM.endereco}<em>Ver no mapa →</em></span>
+    </a>
+  </div>
+}
+
 function UltimoMasterMove({ semIntro = false }) {
   return <section className="nm-mm" id="ultimo-mastermove" aria-labelledby="nm-mm-title">
     <Pisca quantidade={30} />
@@ -266,6 +287,8 @@ function UltimoMasterMove({ semIntro = false }) {
       <p>Uma vez por mês, você vive na prática tudo o que desenvolve na trilha: conteúdo, prática guiada e acompanhamento no corpo, ao vivo com a Chris e com os colegas.</p>
       <ul className="nm-mm-numeros">{numerosMM.map(([n, t, s]) => <li key={t}><b>{n}</b><strong>{t}</strong><small>{s}</small></li>)}</ul>
       <h3>Como será cada encontro?</h3>
+      <h3>Onde acontecem os encontros?</h3>
+      <LocalMM escuro />
       <ol className="nm-mm-encontro">{encontroMM.map(([t, x], i) => <li key={t}><span>{String(i + 1).padStart(2, '0')}</span><strong>{t}</strong><p>{x}</p></li>)}</ol>
       <p><strong>E seu desenvolvimento não termina quando o encontro acaba.</strong> Ao ingressar no MasterMove, você também terá acesso a toda a experiência online da Comunidade Corpo Musical para continuar se desenvolvendo entre um encontro e outro.</p>
       <p className="nm-destaque nm-destaque--escuro">Uma experiência presencial acompanhada de uma jornada completa de desenvolvimento online.</p>
@@ -337,6 +360,7 @@ function Ofertas({ escolher, modo = 'online' }) {
       <span>Última turma · São Paulo · 2027</span>
       <h3>O Último MasterMove <em>Presencial</em></h3>
       <p>Viva um ano inteiro de experiências presenciais com a Chris e tenha todo o acompanhamento online da Comunidade Corpo Musical incluso.</p>
+      <LocalMM escuro />
     </div>
     <div className="bf-ofertas-grid bf-ofertas-grid--mm">
       <div className="bf-ofertas-coluna"><article className="bf-oferta bf-oferta--mm bf-oferta--mm-claro">
@@ -412,7 +436,7 @@ export default function NatalMusicalLP({ modo = 'online' } = {}) {
         <p className="nm-hero-forte">Viva essa transformação de onde estiver ou faça parte da última turma presencial do MasterMove, em São Paulo.</p>
         </>}
         <div className="bf-vsl nm-vsl"><vturb-smartplayer key={vsl} id={`vid-${vsl}`} style={{ display: 'block', margin: '0 auto', width: '100%', maxWidth: '400px' }}><div className="vturb-player-placeholder" style={{ position: 'relative', width: '100%', padding: '177.77777777777777% 0 0', zIndex: 0, backgroundColor: 'black' }}></div></vturb-smartplayer></div>
-        {mm ? <BotoesHero modo="mastermove" destinoMM="#ofertas-presencial" nota="Encontros presenciais em São Paulo · Domingos, das 9h às 12h." /> : <BotoesHero nota="Condições especiais de Natal e última oportunidade de ingressar no MasterMove presencial." />}
+        {mm ? <><LocalMM escuro /><BotoesHero modo="mastermove" destinoMM="#ofertas-presencial" nota="Encontros presenciais em São Paulo · Domingos, das 9h às 12h." /></> : <BotoesHero nota="Condições especiais de Natal e última oportunidade de ingressar no MasterMove presencial." />}
       </div>
     </section>
     <Guirlanda className="nm-guirlanda--hero" />
