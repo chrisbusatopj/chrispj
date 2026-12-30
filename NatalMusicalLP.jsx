@@ -287,8 +287,6 @@ function UltimoMasterMove({ semIntro = false }) {
       <p>Uma vez por mês, você vive na prática tudo o que desenvolve na trilha: conteúdo, prática guiada e acompanhamento no corpo, ao vivo com a Chris e com os colegas.</p>
       <ul className="nm-mm-numeros">{numerosMM.map(([n, t, s]) => <li key={t}><b>{n}</b><strong>{t}</strong><small>{s}</small></li>)}</ul>
       <h3>Como será cada encontro?</h3>
-      <h3>Onde acontecem os encontros?</h3>
-      <LocalMM escuro />
       <ol className="nm-mm-encontro">{encontroMM.map(([t, x], i) => <li key={t}><span>{String(i + 1).padStart(2, '0')}</span><strong>{t}</strong><p>{x}</p></li>)}</ol>
       <p><strong>E seu desenvolvimento não termina quando o encontro acaba.</strong> Ao ingressar no MasterMove, você também terá acesso a toda a experiência online da Comunidade Corpo Musical para continuar se desenvolvendo entre um encontro e outro.</p>
       <p className="nm-destaque nm-destaque--escuro">Uma experiência presencial acompanhada de uma jornada completa de desenvolvimento online.</p>
@@ -436,7 +434,7 @@ export default function NatalMusicalLP({ modo = 'online' } = {}) {
         <p className="nm-hero-forte">Viva essa transformação de onde estiver ou faça parte da última turma presencial do MasterMove, em São Paulo.</p>
         </>}
         <div className="bf-vsl nm-vsl"><vturb-smartplayer key={vsl} id={`vid-${vsl}`} style={{ display: 'block', margin: '0 auto', width: '100%', maxWidth: '400px' }}><div className="vturb-player-placeholder" style={{ position: 'relative', width: '100%', padding: '177.77777777777777% 0 0', zIndex: 0, backgroundColor: 'black' }}></div></vturb-smartplayer></div>
-        {mm ? <><LocalMM escuro /><BotoesHero modo="mastermove" destinoMM="#ofertas-presencial" nota="Encontros presenciais em São Paulo · Domingos, das 9h às 12h." /></> : <BotoesHero nota="Condições especiais de Natal e última oportunidade de ingressar no MasterMove presencial." />}
+        {mm ? <><BotoesHero modo="mastermove" destinoMM="#ofertas-presencial" nota="Encontros presenciais em São Paulo · Domingos, das 9h às 12h." /></> : <BotoesHero nota="Condições especiais de Natal e última oportunidade de ingressar no MasterMove presencial." />}
       </div>
     </section>
     <Guirlanda className="nm-guirlanda--hero" />
